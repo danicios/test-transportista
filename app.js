@@ -884,6 +884,11 @@ function pintarPractico() {
       </div>
     </section>
     <div class="card">
+      <h2>Vídeo: cómo se hacen los cálculos</h2>
+      <p class="norma" style="margin:0 0 14px">10 casos reales resueltos número a número: indemnización por pérdida, tacógrafo, IVA, módulos, balance, umbral de rentabilidad y costes fijos (9:50).</p>
+      <video class="ep-vid" controls preload="none" playsinline poster="videos/practico-calculos.jpg" src="videos/practico-calculos.mp4"></video>
+    </div>
+    <div class="card">
       <h2>Modo estudio</h2>
       <p class="norma" style="margin:0 0 14px">Sesiones de hasta ${CASOS_SESION} casos de todos los temas, sin límite de tiempo y con la corrección después de cada uno.</p>
       <div class="acciones" style="margin:0">${continuar}<button class="btn${continuar ? "" : " primario"}" id="estudiar">${I.libro}Empezar a estudiar</button></div>
