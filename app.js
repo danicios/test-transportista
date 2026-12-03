@@ -1099,12 +1099,18 @@ function ayudaCaso(c) {
   const fichas = window.AYUDA_FICHAS.filter(f => f.temas.includes(c[0]) && f.re.test(txt))
     .map((f, n) => ({ f, n, peso: f.general ? 2 : f.re.test(textoQs) ? 0 : 1 })).sort((a, b) => a.peso - b.peso || a.n - b.n).map(x => x.f);
   const vistas = new Set(), palabras = window.AYUDA_GLOSARIO.filter(([re, p, , temas]) => (!temas || temas.includes(c[0])) && re.test(todo) && !vistas.has(p) && vistas.add(p)).slice(0, 12);
-  return `
+  // Ayuda escrita para este caso concreto (de momento, Tema 4): qué pide cada pregunta y cómo se calcula
+  const propia = window.AYUDA_CASOS?.[c[5]];
+  const seccionQs = propia ? `
+    <div class="ay-sec"><h3>Qué te preguntan y cómo se resuelve</h3>
+      <ol class="ay-qs">${propia.map(([q, como], i) => { const tipo = tipoPregunta(qs.length === propia.length ? qs[i] : q)[1];
+        return `<li><span class="ay-tipo">${tipo}</span><span class="ay-q">${esc(q)}</span><div class="ay-como">${esc(como)}</div></li>`; }).join("")}</ol></div>` : `
     <div class="ay-sec"><h3>Qué te preguntan, en fácil</h3>
       <ol class="ay-qs">${qs.map(q => { const [, tipo, pista] = tipoPregunta(q);
-        return `<li><span class="ay-tipo">${tipo}</span><span class="ay-q">${esc(q.replace(/^[a-h]\)\s*/i, ""))}</span><span class="ay-pista">${esc(pista)}</span></li>`; }).join("")}</ol></div>
-    ${fichas.length ? `<div class="ay-sec"><h3>Chuleta: reglas y fórmulas</h3>
-      ${fichas.map((f, n) => `<details class="ay-ficha"${n < 2 ? " open" : ""}><summary>${esc(f.t)}${I.chev}</summary>
+        return `<li><span class="ay-tipo">${tipo}</span><span class="ay-q">${esc(q.replace(/^[a-h]\)\s*/i, ""))}</span><span class="ay-pista">${esc(pista)}</span></li>`; }).join("")}</ol></div>`;
+  return `${seccionQs}
+    ${fichas.length ? `<div class="ay-sec"><h3>${propia ? "Repaso de reglas generales" : "Chuleta: reglas y fórmulas"}</h3>
+      ${fichas.map((f, n) => `<details class="ay-ficha"${!propia && n < 2 ? " open" : ""}><summary>${esc(f.t)}${I.chev}</summary>
         <p class="ay-facil">${esc(f.facil)}</p>
         <ul class="ay-f">${f.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
         ${f.ojo ? `<p class="ay-ojo"><b>Ojo:</b> ${esc(f.ojo)}</p>` : ""}</details>`).join("")}</div>` : ""}

@@ -506,6 +506,9 @@ div.opcion { cursor: default; }
   background: var(--accent-soft); color: var(--accent-text); }
 .ay-q { font-weight: 600; }
 .ay-pista { color: var(--muted); font-size: .93rem; }
+.ay-qs li + li { padding-top: 10px; border-top: 1px solid var(--line); }
+.ay-como { margin-top: 4px; padding: 10px 12px; border-radius: 8px; background: var(--card); border: 1px solid var(--line);
+  white-space: pre-line; font-size: .93rem; line-height: 1.55; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .ay-ficha { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 0 12px; }
 .ay-ficha + .ay-ficha { margin-top: 8px; }
 .ay-ficha summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; font-weight: 650;
