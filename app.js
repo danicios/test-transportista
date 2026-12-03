@@ -1088,36 +1088,18 @@ function preguntasCaso(txt) {
   return qs;
 }
 
-function tipoPregunta(q) {
-  const t = q.includes("¿") ? q.slice(q.indexOf("¿")) : q;
-  return window.AYUDA_TIPOS.find(([re]) => re.test(t)) || [null, "TEORÍA", "Pregunta de teoría: busca la regla en la chuleta o en el temario."];
-}
-
 function ayudaCaso(c) {
   if (!window.AYUDA_FICHAS) return `<p class="cargando">Cargando la ayuda…</p>`;
-  const txt = c[1], qs = preguntasCaso(txt), textoQs = qs.join(" "), todo = txt + "\n" + c[2].join("\n");
-  const fichas = window.AYUDA_FICHAS.filter(f => f.temas.includes(c[0]) && f.re.test(txt))
-    .map((f, n) => ({ f, n, peso: f.general ? 2 : f.re.test(textoQs) ? 0 : 1 })).sort((a, b) => a.peso - b.peso || a.n - b.n).map(x => x.f);
-  const vistas = new Set(), palabras = window.AYUDA_GLOSARIO.filter(([re, p, , temas]) => (!temas || temas.includes(c[0])) && re.test(todo) && !vistas.has(p) && vistas.add(p)).slice(0, 12);
-  // Ayuda escrita para este caso concreto (de momento, Tema 4): qué pide cada pregunta y cómo se calcula
-  const propia = window.AYUDA_CASOS?.[c[5]];
-  const seccionQs = propia ? `
-    <div class="ay-sec"><h3>Qué te preguntan y cómo se resuelve</h3>
-      <ol class="ay-qs">${propia.map(([q, como], i) => { const tipo = tipoPregunta(qs.length === propia.length ? qs[i] : q)[1];
-        return `<li><span class="ay-tipo">${tipo}</span><span class="ay-q">${esc(q)}</span><div class="ay-como">${esc(como)}</div></li>`; }).join("")}</ol></div>` : `
-    <div class="ay-sec"><h3>Qué te preguntan, en fácil</h3>
-      <ol class="ay-qs">${qs.map(q => { const [, tipo, pista] = tipoPregunta(q);
-        return `<li><span class="ay-tipo">${tipo}</span><span class="ay-q">${esc(q.replace(/^[a-h]\)\s*/i, ""))}</span><span class="ay-pista">${esc(pista)}</span></li>`; }).join("")}</ol></div>`;
-  return `${seccionQs}
-    ${fichas.length ? `<div class="ay-sec"><h3>${propia ? "Repaso de reglas generales" : "Chuleta: reglas y fórmulas"}</h3>
-      ${fichas.map((f, n) => `<details class="ay-ficha"${!propia && n < 2 ? " open" : ""}><summary>${esc(f.t)}${I.chev}</summary>
-        <p class="ay-facil">${esc(f.facil)}</p>
-        <ul class="ay-f">${f.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-        ${f.ojo ? `<p class="ay-ojo"><b>Ojo:</b> ${esc(f.ojo)}</p>` : ""}</details>`).join("")}</div>` : ""}
-    ${palabras.length ? `<div class="ay-sec"><h3>Palabras que salen en este caso</h3>
-      <dl class="ay-glosario">${palabras.map(([, p, d]) => `<div><dt>${esc(p)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl></div>` : ""}
-    <div class="ay-truco"><b>Truco para las 8 opciones:</b> cada opción mezcla una respuesta para a), b), c)… Resuelve la parte que mejor sepas
-      y tacha todas las opciones que no la tienen. Con dos partes seguras casi siempre queda una sola opción.</div>`;
+  // Solo dos cosas: qué te preguntan (en fácil) y la fórmula con los números para llegar al resultado
+  const item = (q, como) => `<li><span class="ay-q"><b>Te preguntan:</b> ${esc(q)}</span>${como ? `<div class="ay-como">${esc(como)}</div>` : ""}</li>`;
+  const propia = window.AYUDA_CASOS?.[c[5]];  // ayuda escrita para este caso concreto (de momento, Tema 4)
+  if (propia) return `<ol class="ay-qs">${propia.map(([q, como]) => item(q, como)).join("")}</ol>`;
+  // Resto de temas: las preguntas del enunciado y las fórmulas de la ficha que mejor encaja
+  const txt = c[1], qs = preguntasCaso(txt), textoQs = qs.join(" ");
+  const ficha = window.AYUDA_FICHAS.filter(f => f.temas.includes(c[0]) && f.re.test(txt))
+    .map((f, n) => ({ f, n, peso: f.general ? 2 : f.re.test(textoQs) ? 0 : 1 })).sort((a, b) => a.peso - b.peso || a.n - b.n)[0]?.f;
+  return `<ol class="ay-qs">${qs.map(q => item(q.replace(/^[a-h]\)\s*/i, ""), "")).join("")}</ol>
+    ${ficha ? `<div class="ay-como">${esc(ficha.f.join("\n"))}</div>` : ""}`;
 }
 
 const notaOpcion = (c, j) => `<span class="cp-nota">${esc(explCaso(c).o[j])}</span>`;
