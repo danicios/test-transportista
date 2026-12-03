@@ -932,8 +932,12 @@ function tarjetaCasos(i) {
       <div class="acciones">${conectado
         ? `<div class="modos" role="group" aria-label="Qué casos">${[["nuevas", "Sin hacer", nuevos], ["todas", "Mezclados", qs.length], ["fallos", "Fallados", fallos]]
           .map(([m, txt, n]) => `<button class="modo" data-casos="${i}" data-modo="${m}" ${n ? "" : "disabled"} title="${txt}: ${miles(n)} casos"><b>${txt}</b><span>${miles(n)}</span></button>`).join("")}</div>`
-        : `<button class="btn mini" data-casos="${i}" data-modo="todas">${I.play}Practicar</button>`}</div></div>`;
+        : `<button class="btn mini" data-casos="${i}" data-modo="todas">${I.play}Practicar</button>`}</div>${PRACT_VIDEOS[i] ? `
+      <details class="cp-video"><summary>${I.play}${PRACT_VIDEOS[i].titulo}</summary>
+        <video class="ep-vid" controls preload="none" playsinline poster="${PRACT_VIDEOS[i].video.replace(".mp4", ".jpg")}" src="${PRACT_VIDEOS[i].video}"></video></details>` : ""}</div>`;
 }
+// Vídeo de cálculos por tema dentro de su tarjeta del Práctico (índice de tema 0-7)
+const PRACT_VIDEOS = { 3: { titulo: "Vídeo: los 27 tipos de cálculo de los 86 casos (con un caso real de cada uno)", video: "videos/practico-tema4.mp4" } };
 
 function abandonarSimulacro() {
   if (!(enCurso() && pract.modo === "simulacro")) return true;

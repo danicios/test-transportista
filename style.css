@@ -527,3 +527,10 @@ div.opcion { cursor: default; }
 .ay-glosario dd { margin: 0; color: var(--muted); font-size: .9rem; }
 .ay-truco { font-size: .9rem; padding: 10px 12px; border-radius: 10px; background: var(--card); border: 1px dashed var(--line-strong); }
 @media (prefers-reduced-motion: reduce) { .ay-ficha summary .chev { transition: none; } }
+/* vídeo de cálculos dentro de la tarjeta de un tema del Práctico */
+.cp-video { border-top: 1px solid var(--line); padding-top: 10px; }
+.cp-video summary { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 650; font-size: 0.92em; color: var(--accent-text); list-style: none; }
+.cp-video summary::-webkit-details-marker { display: none; }
+.cp-video summary svg { width: 18px; height: 18px; flex: none; }
+.cp-video[open] summary { margin-bottom: 10px; }
+.cp-video video { width: 100%; border-radius: 10px; }
