@@ -491,3 +491,36 @@ div.opcion { cursor: default; }
 .cp-plegable { margin-top: 20px; }
 .cp-plegable summary { display: flex; align-items: center; gap: 8px; font-weight: 650; }
 .cp-sim { font-size: 1rem; margin: 20px 0 4px; }
+
+/* ---------- Práctico: botón y panel AYUDA ---------- */
+.ay-btn { margin-left: auto; color: var(--accent-text); border-color: var(--accent-soft); background: var(--accent-soft); }
+.ay-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .ay-btn:hover { background: var(--accent-soft); border-color: var(--accent); } .ay-btn.on:hover { background: var(--accent); } }
+.ayuda { display: grid; gap: 18px; margin: 0 0 18px; padding: 16px; border: 1px solid var(--accent-soft); border-radius: 12px;
+  background: var(--raise); box-shadow: inset 3px 0 0 var(--accent); }
+.ayuda[hidden] { display: none; }
+.ay-sec h3 { margin: 0 0 8px; color: var(--muted); font-size: .72rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+.ay-qs { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.ay-qs li { display: grid; gap: 3px; }
+.ay-tipo { justify-self: start; font-size: .7rem; font-weight: 700; letter-spacing: .05em; padding: 2px 8px; border-radius: 99px;
+  background: var(--accent-soft); color: var(--accent-text); }
+.ay-q { font-weight: 600; }
+.ay-pista { color: var(--muted); font-size: .93rem; }
+.ay-ficha { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 0 12px; }
+.ay-ficha + .ay-ficha { margin-top: 8px; }
+.ay-ficha summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; font-weight: 650;
+  cursor: pointer; list-style: none; }
+.ay-ficha summary::-webkit-details-marker { display: none; }
+.ay-ficha summary .chev { width: 16px; height: 16px; flex: none; color: var(--faint); transition: transform .2s var(--ease-out); }
+.ay-ficha[open] summary .chev { transform: rotate(90deg); }
+.ay-facil { margin: 0 0 8px; font-size: .95rem; }
+.ay-f { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 5px; }
+.ay-f li { padding: 6px 10px; border-radius: 8px; background: var(--raise); border: 1px solid var(--line);
+  font-size: .9rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ay-ojo { margin: 0 0 12px; padding: 8px 10px; border-radius: 8px; font-size: .88rem;
+  background: var(--warn-soft); border: 1px solid var(--warn-line); color: var(--warn); }
+.ay-glosario { margin: 0; display: grid; gap: 8px; }
+.ay-glosario dt { font-weight: 650; font-size: .93rem; }
+.ay-glosario dd { margin: 0; color: var(--muted); font-size: .9rem; }
+.ay-truco { font-size: .9rem; padding: 10px 12px; border-radius: 10px; background: var(--card); border: 1px dashed var(--line-strong); }
+@media (prefers-reduced-motion: reduce) { .ay-ficha summary .chev { transition: none; } }

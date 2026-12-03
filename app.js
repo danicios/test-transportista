@@ -34,6 +34,7 @@ const I = {
   libro: ico('<path d="M4 5.5A1.5 1.5 0 015.5 4H11v16H5.5A1.5 1.5 0 014 18.5zM20 5.5A1.5 1.5 0 0018.5 4H13v16h5.5a1.5 1.5 0 001.5-1.5z"/>'),
   play: ico('<path d="M8 5.5v13l10-6.5z"/>'),
   aviso: ico('<path d="M12 4l9 16H3zM12 10v4M12 17.5v.01"/>'),
+  ayuda: ico('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.2-2.4 3.8M12 17.2v.01"/>'),
   diana: ico('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".5"/>'),
 };
 
@@ -846,6 +847,7 @@ const explCaso = c => window.CASOS_EXPL?.[c[5]];
 const nombreSesion = () => pract.modo === "simulacro" ? "Simulacro" : pract.tema < 0 ? "Todos los temas" : TEMAS[pract.tema];
 
 function vistaPractico(arg) {
+  cargarAyuda();
   if (CASOS) return arg === "caso" && pract ? (pract.fin ? pintarResumenCasos() : pintarCaso(true)) : pintarPractico();
   if (window.CASOS) { CASOS = window.CASOS; return vistaPractico(arg); }
   pintar(`<p class="cargando">Cargando casos prácticos…</p>`);
@@ -853,6 +855,17 @@ function vistaPractico(arg) {
   s.src = "data/casos.js?" + (document.querySelector('script[src*="app.js?"]')?.src.split("?")[1] || "");
   s.onload = () => { if (location.hash.startsWith("#practico")) vistaPractico(arg); };
   s.onerror = () => pintar(`<div class="card"><h2>No se pudieron cargar los casos</h2><p>Comprueba la conexión y vuelve a intentarlo.</p></div>`);
+  document.head.appendChild(s);
+}
+
+// ayuda.js (botón AYUDA): se carga en segundo plano al entrar en Práctico
+function cargarAyuda() {
+  if (window.AYUDA_FICHAS || document.getElementById("js-ayuda")) return;
+  const s = document.createElement("script");
+  s.id = "js-ayuda";
+  s.src = "ayuda.js?" + (document.querySelector('script[src*="app.js?"]')?.src.split("?")[1] || "");
+  s.onload = () => { const p = document.getElementById("ayuda-panel"); if (p && !p.hidden) p.innerHTML = ayudaCaso(pract.casos[pract.i]); };
+  s.onerror = () => s.remove();  // se reintenta la próxima vez
   document.head.appendChild(s);
 }
 
@@ -995,8 +1008,10 @@ function pintarCaso(conAnimacion) {
     ${sim ? `<div class="cp-pasos" role="group" aria-label="Casos">${casos.map((_, k) =>
       `<button class="${k === i ? "on " : ""}${resp[k] !== undefined ? "hecho" : ""}" data-ir="${k}" aria-label="Caso ${k + 1}${resp[k] !== undefined ? ", respondido" : ""}">${k + 1}</button>`).join("")}</div>` : ""}
     <div class="card">
-      <div class="pregunta-meta"><span class="etiqueta">${TEMAS[c[0]]}</span><span class="codigo">${esc(c[5])}</span></div>
+      <div class="pregunta-meta"><span class="etiqueta">${TEMAS[c[0]]}</span><span class="codigo">${esc(c[5])}</span>
+        ${sim ? "" : `<button class="btn mini ay-btn" id="ayuda" aria-expanded="false" aria-controls="ayuda-panel">${I.ayuda}Ayuda</button>`}</div>
       <div class="cp-texto">${textoCaso(c[1])}</div>
+      ${sim ? "" : `<div class="ayuda" id="ayuda-panel" hidden></div>`}
       <div class="opciones">${c[2].map((o, k) => `<button class="opcion${sim && resp[i] === k ? " elegida" : ""}" data-k="${k}" aria-pressed="${resp[i] === k}">
         <span class="letra">${LETRAS_CASO[k]}</span><span class="cp-partes">${textoOpcion(o)}</span></button>`).join("")}</div>
       <div id="tras"></div>
@@ -1009,6 +1024,15 @@ function pintarCaso(conAnimacion) {
   else { app.classList.remove("entrar"); app.innerHTML = html; window.scrollTo(0, 0); }
   app.querySelectorAll(".opcion").forEach(b => b.onclick = () => elegirCaso(+b.dataset.k));
   document.getElementById("salir").onclick = salirCasos;
+  const bAy = document.getElementById("ayuda");
+  if (bAy) bAy.onclick = () => {
+    const p = document.getElementById("ayuda-panel"), abrir = p.hidden;
+    if (abrir) { cargarAyuda(); p.innerHTML = ayudaCaso(c); }
+    p.hidden = !abrir;
+    bAy.setAttribute("aria-expanded", abrir);
+    bAy.classList.toggle("on", abrir);
+    if (abrir) p.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+  };
   if (sim) {
     app.querySelectorAll("[data-ir]").forEach(b => b.onclick = () => { pract.i = +b.dataset.ir; pintarCaso(); });
     document.getElementById("anterior").onclick = () => { pract.i--; pintarCaso(); };
@@ -1047,6 +1071,47 @@ function corregirCaso() {
       <button class="btn primario" id="sig">${ultima ? "Ver resultado" : "Siguiente"}</button></div></div>`;
   document.getElementById("sig").onclick = siguienteCaso;
   document.getElementById("sig").focus({ preventScroll: true });
+}
+
+// Panel AYUDA: qué te preguntan en fácil, chuleta de fórmulas y palabras raras. Nunca dice la solución.
+function preguntasCaso(txt) {
+  const L = txt.split("\n").map(l => l.trim()).filter(Boolean), k = L.findIndex(l => /^(responda|conteste)/i.test(l));
+  // la línea «Conteste a las siguientes cuestiones: ¿…? ¿…?» puede traer ya las preguntas, y varias en una misma línea
+  const crudas = (k >= 0 ? [L[k].replace(/^[^¿]*/, ""), ...L.slice(k + 1)] : L.filter(l => /[¿?]|^(indique|calcule|determine)\b/i.test(l)))
+    .flatMap(l => l.split(/(?<=\?)\s+(?=¿)/)).filter(Boolean);
+  const qs = [];
+  let intro = "";  // frases como «Según el R (CE) 561/2006,» que introducen la pregunta siguiente
+  for (const l of crudas) {
+    if (!/[¿?]/.test(l) && !/^(indique|calcule|determine)\b/i.test(l)) { intro += l + " "; continue; }
+    qs.push(intro + l); intro = "";
+  }
+  return qs;
+}
+
+function tipoPregunta(q) {
+  const t = q.includes("¿") ? q.slice(q.indexOf("¿")) : q;
+  return window.AYUDA_TIPOS.find(([re]) => re.test(t)) || [null, "TEORÍA", "Pregunta de teoría: busca la regla en la chuleta o en el temario."];
+}
+
+function ayudaCaso(c) {
+  if (!window.AYUDA_FICHAS) return `<p class="cargando">Cargando la ayuda…</p>`;
+  const txt = c[1], qs = preguntasCaso(txt), textoQs = qs.join(" "), todo = txt + "\n" + c[2].join("\n");
+  const fichas = window.AYUDA_FICHAS.filter(f => f.temas.includes(c[0]) && f.re.test(txt))
+    .map((f, n) => ({ f, n, peso: f.general ? 2 : f.re.test(textoQs) ? 0 : 1 })).sort((a, b) => a.peso - b.peso || a.n - b.n).map(x => x.f);
+  const vistas = new Set(), palabras = window.AYUDA_GLOSARIO.filter(([re, p, , temas]) => (!temas || temas.includes(c[0])) && re.test(todo) && !vistas.has(p) && vistas.add(p)).slice(0, 12);
+  return `
+    <div class="ay-sec"><h3>Qué te preguntan, en fácil</h3>
+      <ol class="ay-qs">${qs.map(q => { const [, tipo, pista] = tipoPregunta(q);
+        return `<li><span class="ay-tipo">${tipo}</span><span class="ay-q">${esc(q.replace(/^[a-h]\)\s*/i, ""))}</span><span class="ay-pista">${esc(pista)}</span></li>`; }).join("")}</ol></div>
+    ${fichas.length ? `<div class="ay-sec"><h3>Chuleta: reglas y fórmulas</h3>
+      ${fichas.map((f, n) => `<details class="ay-ficha"${n < 2 ? " open" : ""}><summary>${esc(f.t)}${I.chev}</summary>
+        <p class="ay-facil">${esc(f.facil)}</p>
+        <ul class="ay-f">${f.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+        ${f.ojo ? `<p class="ay-ojo"><b>Ojo:</b> ${esc(f.ojo)}</p>` : ""}</details>`).join("")}</div>` : ""}
+    ${palabras.length ? `<div class="ay-sec"><h3>Palabras que salen en este caso</h3>
+      <dl class="ay-glosario">${palabras.map(([, p, d]) => `<div><dt>${esc(p)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl></div>` : ""}
+    <div class="ay-truco"><b>Truco para las 8 opciones:</b> cada opción mezcla una respuesta para a), b), c)… Resuelve la parte que mejor sepas
+      y tacha todas las opciones que no la tienen. Con dos partes seguras casi siempre queda una sola opción.</div>`;
 }
 
 const notaOpcion = (c, j) => `<span class="cp-nota">${esc(explCaso(c).o[j])}</span>`;
