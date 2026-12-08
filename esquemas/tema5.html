@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Esquema Tema 5 · Gestión comercial y financiera</title>
+<style>
+@page { size: A4; margin: 11mm 11mm 12mm; }
+:root{
+  --ink:#1c2333; --mute:#5b6478; --line:#dde2ec; --bg:#f5f7fb;
+  --c1:#6d4bd8; --c1s:#efeafe;   /* sindical */
+  --c2:#1f6feb; --c2s:#e7f0ff;   /* seguridad social */
+  --c3:#e8590c; --c3s:#fff0e6;   /* contrato de trabajo */
+  --c4:#0f9d58; --c4s:#e5f7ee;   /* tacógrafo */
+  --red:#d6336c; --reds:#ffe8ef; --yel:#f5b301; --yels:#fff7dc;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:"Segoe UI",Roboto,Arial,sans-serif;font-size:9.4pt;line-height:1.34;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{max-width:188mm;margin:0 auto}
+h1,h2,h3,h4{margin:0;line-height:1.15}
+b,strong{font-weight:700}
+.page{break-before:page}
+.sec{display:flex;align-items:center;gap:10px;border-radius:12px;padding:9px 14px;color:#fff;margin:0 0 9px}
+.sec .badge{background:#fff;border-radius:9px;font-weight:800;font-size:15pt;padding:3px 10px}
+.sec h2{font-size:15pt;font-weight:800}
+.sec p{margin:2px 0 0;font-size:9pt;opacity:.92}
+.s1{background:var(--c1)} .s1 .badge{color:var(--c1)}
+.s2{background:var(--c2)} .s2 .badge{color:var(--c2)}
+.s3{background:var(--c3)} .s3 .badge{color:var(--c3)}
+.s4{background:var(--c4)} .s4 .badge{color:var(--c4)}
+.s0{background:var(--ink)} .s0 .badge{color:var(--ink)}
+.card{border:1.3px solid var(--line);border-radius:11px;padding:8px 10px;margin:0 0 7px;break-inside:avoid;background:#fff}
+.card h3{font-size:10.6pt;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.card h3 svg{width:20px;height:20px;flex:none}
+.k1 h3{color:var(--c1)} .k2 h3{color:var(--c2)} .k3 h3{color:var(--c3)} .k4 h3{color:var(--c4)}
+.k1{border-top:4px solid var(--c1)} .k2{border-top:4px solid var(--c2)} .k3{border-top:4px solid var(--c3)} .k4{border-top:4px solid var(--c4)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.g2>.card,.g3>.card,.g4>.card{margin:0}
+.mb{margin-bottom:7px}
+ul{margin:2px 0 0;padding-left:15px} li{margin:1.5px 0}
+li::marker{color:var(--mute)}
+.trap{background:var(--reds);border:1.3px solid #f5a3bd;border-left:5px solid var(--red);border-radius:9px;padding:5px 9px;margin:5px 0 0;break-inside:avoid;font-size:9pt}
+.trap::before{content:"⚠ TRAMPA  ";font-weight:800;color:var(--red);font-size:8.3pt;letter-spacing:.3px}
+.tip{background:var(--yels);border:1.3px solid #f1d27a;border-radius:9px;padding:5px 9px;margin:5px 0 0;break-inside:avoid;font-size:9pt}
+.tip::before{content:"💡 TRUCO  ";font-weight:800;color:#a77900;font-size:8.3pt}
+.n{display:inline-block;font-weight:800;border-radius:6px;padding:0 5px;white-space:nowrap}
+.n1{background:var(--c1s);color:var(--c1)} .n2{background:var(--c2s);color:var(--c2)} .n3{background:var(--c3s);color:var(--c3)} .n4{background:var(--c4s);color:var(--c4)} .nr{background:var(--reds);color:var(--red)}
+.tile{border-radius:10px;padding:6px 7px;text-align:center;break-inside:avoid}
+.tile .big{font-size:17pt;font-weight:900;line-height:1.05;display:block}
+.tile .lbl{font-size:8.2pt;color:var(--ink);display:block;margin-top:2px}
+.t1{background:var(--c1s)} .t1 .big{color:var(--c1)}
+.t2{background:var(--c2s)} .t2 .big{color:var(--c2)}
+.t3{background:var(--c3s)} .t3 .big{color:var(--c3)}
+.t4{background:var(--c4s)} .t4 .big{color:var(--c4)}
+.yes,.no{position:relative;padding-left:16px;margin:2px 0}
+.yes::before{content:"✔";color:#0f9d58;font-weight:900;position:absolute;left:0;top:0}
+.no::before{content:"✘";color:var(--red);font-weight:900;position:absolute;left:0;top:0}
+.diag{width:100%;height:auto;display:block}
+.svgtxt{font-family:"Segoe UI",Arial,sans-serif}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:8.8pt;break-inside:auto}
+th,td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+thead th{color:#fff;font-size:9.2pt}
+tr{break-inside:avoid}
+.ref{font-size:7.6pt;color:var(--mute);font-weight:600}
+.mini{font-size:8.5pt;color:var(--mute)}
+.pill{display:inline-block;border-radius:20px;padding:1px 8px;font-size:8.3pt;font-weight:700;margin:1px 2px 1px 0}
+.flow{display:flex;align-items:stretch;gap:0}
+.flow .st{flex:1;border-radius:9px;padding:5px 6px;font-size:8.6pt;position:relative;text-align:center}
+.flow .ar{width:16px;display:flex;align-items:center;justify-content:center;color:var(--mute);font-weight:900;font-size:13pt}
+.flow .st>b:first-child{display:block;font-size:9pt;margin-bottom:1px}
+/* portada */
+.cover{height:272mm;display:flex;flex-direction:column}
+.hero{background:linear-gradient(135deg,#1c2333 0%,#27335a 60%,#1f6feb 130%);color:#fff;border-radius:18px;padding:22px 24px 18px;position:relative;overflow:hidden}
+.hero h1{font-size:30pt;font-weight:900;letter-spacing:-.5px}
+.hero .sub{font-size:12pt;opacity:.9;margin-top:4px}
+.hero .chips{margin-top:12px}
+.hero .chips span{display:inline-block;background:rgba(255,255,255,.15);border-radius:20px;padding:3px 10px;margin:0 5px 5px 0;font-size:9pt}
+.idx{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.idx .it{border-radius:14px;padding:11px 13px;color:#fff;break-inside:avoid}
+.idx .it h3{font-size:13pt;font-weight:800}
+.idx .it .code{font-size:9pt;font-weight:700;opacity:.85}
+.idx .it ul{padding-left:15px;font-size:9pt;margin-top:4px}
+.idx .it li::marker{color:#fff}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:9pt}
+</style>
+</head>
+<body>
+
+<!-- ============ ICONOS ============ -->
+<svg width="0" height="0" style="position:absolute">
+ <defs>
+  <symbol id="i-truck" viewBox="0 0 64 64"><rect x="3" y="16" width="35" height="26" rx="3" fill="currentColor"/><path d="M38 24h12.5l9 10.5V42H38z" fill="currentColor" opacity=".72"/><path d="M42 27.5h7.5l5 6H42z" fill="#fff" opacity=".9"/><circle cx="14" cy="45" r="6.5" fill="#1c2333"/><circle cx="14" cy="45" r="2.6" fill="#fff"/><circle cx="50" cy="45" r="6.5" fill="#1c2333"/><circle cx="50" cy="45" r="2.6" fill="#fff"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 64 64"><path d="M13 5h27l12 12v42H13z" fill="#fff" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M40 5v12h12" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 28h24M20 36h24M20 44h15" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#fff" stroke="currentColor" stroke-width="4"/><path d="M32 16v17l11 7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-box" viewBox="0 0 64 64"><path d="M32 6l24 12v28L32 58 8 46V18z" fill="currentColor" opacity=".25"/><path d="M32 6l24 12-24 12L8 18z" fill="currentColor" opacity=".55"/><path d="M32 30v28M8 18v28l24 12 24-12V18" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="i-person" viewBox="0 0 64 64"><circle cx="32" cy="20" r="11" fill="currentColor"/><path d="M11 58c0-13 9-21 21-21s21 8 21 21z" fill="currentColor"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 64 64"><path d="M32 8v46M18 56h28M12 18h40" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M12 18L4 36h16zM52 18l-8 18h16z" fill="currentColor" opacity=".35" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><circle cx="32" cy="10" r="4" fill="currentColor"/></symbol>
+  <symbol id="i-gavel" viewBox="0 0 64 64"><rect x="20" y="8" width="26" height="13" rx="3" transform="rotate(35 33 14)" fill="currentColor"/><path d="M27 27L10 51" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><rect x="30" y="50" width="28" height="7" rx="2" fill="currentColor" opacity=".6"/></symbol>
+  <symbol id="i-house" viewBox="0 0 64 64"><path d="M6 30L32 8l26 22" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 27v29h38V27L32 11z" fill="currentColor" opacity=".85"/><rect x="27" y="38" width="10" height="18" fill="#fff"/></symbol>
+  <symbol id="i-key" viewBox="0 0 64 64"><circle cx="20" cy="32" r="12" fill="none" stroke="currentColor" stroke-width="5"/><path d="M32 32h26M48 32v9M56 32v7" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="i-euro" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="currentColor"/><path d="M42 21a13 13 0 1 0 0 22M16 29h20M16 36h18" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 64 64"><rect x="6" y="11" width="52" height="46" rx="6" fill="#fff" stroke="currentColor" stroke-width="4"/><path d="M6 24h52" stroke="currentColor" stroke-width="4"/><path d="M19 5v12M45 5v12" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="15" y="31" width="9" height="8" rx="1.5" fill="currentColor"/><rect x="28" y="31" width="9" height="8" rx="1.5" fill="currentColor" opacity=".4"/><rect x="41" y="31" width="9" height="8" rx="1.5" fill="currentColor" opacity=".4"/><rect x="15" y="43" width="9" height="8" rx="1.5" fill="currentColor" opacity=".4"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 64 64"><path d="M32 5l29 52H3z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M32 23v16" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><circle cx="32" cy="48" r="3.5" fill="#fff"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#fff" stroke="currentColor" stroke-width="4"/><ellipse cx="32" cy="32" rx="12" ry="27" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 32h54M9 19h46M9 45h46" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="i-ware" viewBox="0 0 64 64"><path d="M4 24L32 8l28 16v32H4z" fill="currentColor" opacity=".85"/><rect x="14" y="32" width="36" height="24" fill="#fff"/><path d="M14 40h36M14 48h36" stroke="currentColor" stroke-width="2.5"/></symbol>
+  <symbol id="i-ship" viewBox="0 0 64 64"><path d="M6 38h52l-8 16H14z" fill="currentColor"/><rect x="18" y="22" width="12" height="16" fill="currentColor" opacity=".55"/><rect x="32" y="16" width="14" height="22" fill="currentColor" opacity=".75"/><path d="M2 60c5-3 10-3 15 0s10 3 15 0 10-3 15 0 10 3 15 0" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+  <symbol id="i-train" viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="42" rx="9" fill="currentColor"/><rect x="18" y="13" width="28" height="14" rx="2" fill="#fff"/><circle cx="22" cy="38" r="3.5" fill="#fff"/><circle cx="42" cy="38" r="3.5" fill="#fff"/><path d="M20 48l-7 11M44 48l7 11M16 55h32" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-sofa" viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="18" rx="5" fill="currentColor" opacity=".55"/><rect x="4" y="30" width="56" height="16" rx="5" fill="currentColor"/><path d="M10 46v8M54 46v8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 64 64"><path d="M6 10h52l4 16H2z" fill="currentColor"/><rect x="8" y="26" width="48" height="30" fill="currentColor" opacity=".55"/><rect x="16" y="34" width="13" height="22" fill="#fff"/><rect x="35" y="34" width="14" height="11" fill="#fff"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 64 64"><path d="M4 30l14-12 12 6 10-6 20 12-14 16-8-6-6 6-6-4-6 4z" fill="currentColor" opacity=".8"/><path d="M22 38l6-6 8 8M28 44l6-6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-web" viewBox="0 0 64 64"><rect x="4" y="9" width="56" height="38" rx="5" fill="currentColor"/><rect x="9" y="14" width="46" height="28" rx="2" fill="#fff"/><path d="M24 56h16M32 47v9" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M17 28l6 6 12-13" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-hour" viewBox="0 0 64 64"><path d="M16 5h32M16 59h32" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M19 6c0 16 26 16 26 26S19 42 19 58h26c0-16-26-16-26-26S45 22 45 6z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 54c3-6 13-6 16 0z" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="currentColor"/><path d="M19 33l9 9 18-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-snow" viewBox="0 0 64 64"><path d="M32 4v56M8 18l48 28M8 46l48-28" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 64 64"><path d="M30 4c3 0 4 4 4 8v14l24 14v6l-24-7v12l7 6v4l-11-3-11 3v-4l7-6V39L2 46v-6l24-14V12c0-4 1-8 4-8z" fill="currentColor"/></symbol>
+ </defs>
+</svg>
+
+<style>
+:root{ --c5:#0b7285; --c5s:#e3f4f7; }
+.s5{background:var(--c5)} .s5 .badge{color:var(--c5)}
+.k5{border-top:4px solid var(--c5)} .k5 h3{color:var(--c5)}
+.t5{background:var(--c5s)} .t5 .big{color:var(--c5)}
+.n5{background:var(--c5s);color:var(--c5)}
+.cmp th{color:#fff} .cmp td:first-child{font-weight:700}
+.nums .tile .big{font-size:12.5pt}.nums .tile{padding:4px 5px}.nums .tile .lbl{font-size:7.8pt}
+.bal{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--c2);border-radius:10px;overflow:hidden}
+.bal>div{padding:6px 9px}
+.bal .hd{background:var(--c2);color:#fff;font-weight:800;text-align:center;font-size:10pt}
+.bal .bx{border-top:1px solid var(--line)}
+.bal .l{border-right:2px solid var(--c2)}
+.ico{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.inc{border-radius:9px;padding:4px 6px;font-size:8.4pt;break-inside:avoid}
+.inc b:first-child{display:block;font-size:11pt}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="i-calc" viewBox="0 0 64 64"><rect x="12" y="5" width="40" height="54" rx="6" fill="currentColor"/><rect x="18" y="11" width="28" height="12" rx="2" fill="#fff"/><g fill="#fff"><rect x="18" y="29" width="7" height="6" rx="1.5"/><rect x="28.5" y="29" width="7" height="6" rx="1.5"/><rect x="39" y="29" width="7" height="6" rx="1.5"/><rect x="18" y="39" width="7" height="6" rx="1.5"/><rect x="28.5" y="39" width="7" height="6" rx="1.5"/><rect x="39" y="39" width="7" height="16" rx="1.5"/><rect x="18" y="49" width="17.5" height="6" rx="1.5"/></g></symbol>
+ <symbol id="i-bank" viewBox="0 0 64 64"><path d="M6 22L32 6l26 16z" fill="currentColor"/><rect x="8" y="24" width="48" height="5" fill="currentColor"/><g fill="currentColor" opacity=".8"><rect x="12" y="31" width="6" height="20"/><rect x="23" y="31" width="6" height="20"/><rect x="35" y="31" width="6" height="20"/><rect x="46" y="31" width="6" height="20"/></g><rect x="6" y="52" width="52" height="6" rx="1.5" fill="currentColor"/></symbol>
+ <symbol id="i-card" viewBox="0 0 64 64"><rect x="4" y="12" width="56" height="40" rx="6" fill="currentColor"/><rect x="4" y="20" width="56" height="8" fill="#1c2333" opacity=".55"/><rect x="11" y="36" width="12" height="9" rx="2" fill="#ffd43b"/><path d="M30 42h22" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 64 64"><path d="M6 58h54M8 6v52" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect x="14" y="36" width="9" height="18" fill="currentColor" opacity=".5"/><rect x="28" y="26" width="9" height="28" fill="currentColor" opacity=".75"/><rect x="42" y="14" width="9" height="40" fill="currentColor"/><path d="M14 30l14-10 14 4 14-14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 64 64"><path d="M32 4l24 9v17c0 15-10 25-24 30C18 55 8 45 8 30V13z" fill="currentColor"/><path d="M21 32l8 8 15-16" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-org" viewBox="0 0 64 64"><rect x="22" y="4" width="20" height="13" rx="3" fill="currentColor"/><rect x="2" y="44" width="18" height="13" rx="3" fill="currentColor" opacity=".7"/><rect x="23" y="44" width="18" height="13" rx="3" fill="currentColor" opacity=".7"/><rect x="44" y="44" width="18" height="13" rx="3" fill="currentColor" opacity=".7"/><path d="M32 17v13M11 44V30h42v14M32 30v14" fill="none" stroke="currentColor" stroke-width="3.5"/></symbol>
+ <symbol id="i-mega" viewBox="0 0 64 64"><path d="M6 26h10l30-16v44L16 38H6z" fill="currentColor"/><path d="M16 38l5 16h8l-4-16" fill="currentColor" opacity=".6"/><path d="M52 24c4 4 4 12 0 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+ <symbol id="i-pen" viewBox="0 0 64 64"><path d="M44 6l14 14-32 32H12V38z" fill="currentColor"/><path d="M38 12l14 14" stroke="#fff" stroke-width="3"/><path d="M6 60h52" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<!-- ============ PORTADA ============ -->
+<div class="cover">
+ <div class="hero">
+  <div style="font-size:10pt;font-weight:700;letter-spacing:2px;opacity:.75">COMPETENCIA PROFESIONAL · TRANSPORTE DE MERCANCÍAS</div>
+  <h1>TEMA 5 · Gestión comercial y financiera</h1>
+  <div class="sub">Esquema visual con <b>todos los datos</b> que caen en los test (1E01 – 1E13 · 1.117 preguntas del banco: el tema más grande)</div>
+  <div class="chips"><span>✍️ Letra, cheque y pagaré</span><span>🏦 Financiación y garantías</span><span>📊 Balance, PyG y ratios</span><span>🚚 Costes y amortización</span><span>🏢 Organización y marketing</span><span>🛡️ Seguro</span><span>🧾 Facturas e Incoterms</span><span>🤝 Operadores de transporte</span></div>
+  <svg viewBox="0 0 600 120" class="diag" style="margin-top:6px">
+   <path d="M0 104 H600" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="10 8"/>
+   <use href="#i-pen" x="10" y="38" width="62" height="62" style="color:#b9a6ff"/>
+   <use href="#i-chart" x="130" y="36" width="66" height="66" style="color:#8fb8ff"/>
+   <use href="#i-truck" x="252" y="36" width="72" height="66" style="color:#ffb27a"/>
+   <use href="#i-org" x="380" y="36" width="64" height="64" style="color:#6fe0a6"/>
+   <use href="#i-shield" x="505" y="36" width="64" height="64" style="color:#7fd6e3"/>
+  </svg>
+ </div>
+ <div class="idx">
+  <div class="it" style="background:var(--c1)"><div class="code">1E01 · 1E02 · 204 preguntas</div><h3>Pagar y financiarse</h3><ul><li>Letra de cambio, cheque y pagaré</li><li>Servicios de pago electrónico</li><li>Tarjetas, crédito, descuento</li><li>Fianza, hipoteca, leasing y factoring</li></ul></div>
+  <div class="it" style="background:var(--c2)"><div class="code">1E03 – 1E06 · 251 preguntas</div><h3>Contabilidad y finanzas</h3><ul><li>Balance: Activo = Pasivo + Neto</li><li>Cuenta de Pérdidas y Ganancias</li><li>Ratios, VAN, TIR, apalancamiento</li><li>Presupuestos y desviaciones</li></ul></div>
+  <div class="it" style="background:var(--c3)"><div class="code">1E07 · 141 preguntas</div><h3>Costes y amortización</h3><ul><li>Fijos / variables · directos / indirectos</li><li>Qué coste es cada cosa del camión</li><li>Amortización: lineal, dígitos, constante</li><li>Observatorio de costes</li></ul></div>
+  <div class="it" style="background:var(--c4)"><div class="code">1E08 · 1E09 · 1E11 · 221 preguntas</div><h3>Empresa, mercado y TIC</h3><ul><li>Estructuras y organigramas</li><li>Planificación: estratégica / táctica</li><li>Marketing mix, DAFO, publicidad</li><li>Sistemas de información y SIT</li></ul></div>
+ </div>
+ <div class="idx" style="grid-template-columns:1fr">
+  <div class="it" style="background:var(--c5)"><div class="code">1E10 · 1E12 · 1E13 · 300 preguntas</div><h3>Seguro, facturas, Incoterms y operadores</h3><ul><li>Ley 50/1980 · plazos 7 / 5 / 40 días · SOA 70 M€ / 15 M€ · Consorcio · Facturas 400 € / 3.000 € / 4 años · EXW … DDP · Autorización de operador de transporte</li></ul></div>
+ </div>
+ <div class="card" style="margin-top:10px">
+  <h3 style="color:var(--ink)">Cómo usar este esquema</h3>
+  <div class="legend">
+   <span><span class="n n2">70 M€</span> = dato que te preguntan tal cual</span>
+   <span class="trap" style="margin:0;padding:2px 8px">la respuesta «lógica» no es la buena</span>
+   <span class="tip" style="margin:0;padding:2px 8px">regla para acordarte</span>
+  </div>
+  <p class="mini" style="margin:6px 0 0">Al final tienes 3 páginas de repaso: <b>las parejas que se confunden</b> (letra/cheque, leasing/renting, coste/gasto…), <b>todos los números</b> en una hoja y <b>las trampas</b> más típicas.</p>
+ </div>
+</div>
+
+<!-- ============ 1E01 LETRA ============ -->
+<div class="page">
+ <div class="sec s1"><span class="badge">1E01</span><div><h2>Letra de cambio</h2><p>Ley Cambiaria 19/1985 · Librador, librado, tomador · Aceptación · Endoso · Aval · Protesto · Acción de regreso</p></div></div>
+
+ <div class="card k1">
+  <h3><svg><use href="#i-pen"/></svg>Quién es quién, en un dibujo</h3>
+  <svg viewBox="0 0 700 150" class="diag svgtxt">
+   <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6d4bd8"/></marker></defs>
+   <rect x="4" y="8" width="190" height="78" rx="10" fill="#6d4bd8"/><text x="99" y="32" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">LIBRADOR</text><text x="99" y="52" text-anchor="middle" font-size="11.5" fill="#fff">EMITE y firma la letra</text><text x="99" y="70" text-anchor="middle" font-size="11" fill="#fff">garantiza aceptación y pago</text>
+   <rect x="255" y="8" width="190" height="78" rx="10" fill="#efeafe" stroke="#6d4bd8" stroke-width="2"/><text x="350" y="32" text-anchor="middle" font-size="14" font-weight="900" fill="#6d4bd8">LIBRADO</text><text x="350" y="52" text-anchor="middle" font-size="11.5">el que tiene que PAGAR</text><text x="350" y="70" text-anchor="middle" font-size="11">acepta: «acepto» + su firma</text>
+   <rect x="506" y="8" width="190" height="78" rx="10" fill="#efeafe" stroke="#6d4bd8" stroke-width="2"/><text x="601" y="32" text-anchor="middle" font-size="14" font-weight="900" fill="#6d4bd8">TOMADOR</text><text x="601" y="52" text-anchor="middle" font-size="11.5">el que va a COBRAR</text><text x="601" y="70" text-anchor="middle" font-size="11">puede endosarla a otro</text>
+   <path d="M196 47h54" stroke="#6d4bd8" stroke-width="3" marker-end="url(#a1)"/><text x="223" y="40" text-anchor="middle" font-size="10" font-weight="800">ordena</text>
+   <path d="M447 47h54" stroke="#6d4bd8" stroke-width="3" marker-end="url(#a1)"/><text x="474" y="40" text-anchor="middle" font-size="10" font-weight="800">paga</text>
+   <rect x="4" y="100" width="222" height="44" rx="9" fill="#fff" stroke="#dde2ec" stroke-width="1.5"/><text x="115" y="119" text-anchor="middle" font-size="11.5" font-weight="800">TENEDOR</text><text x="115" y="135" text-anchor="middle" font-size="10.5" fill="#5b6478">quien la tiene (endosos seguidos)</text>
+   <rect x="239" y="100" width="222" height="44" rx="9" fill="#fff" stroke="#dde2ec" stroke-width="1.5"/><text x="350" y="119" text-anchor="middle" font-size="11.5" font-weight="800">ENDOSANTE</text><text x="350" y="135" text-anchor="middle" font-size="10.5" fill="#5b6478">quien la transmite</text>
+   <rect x="474" y="100" width="222" height="44" rx="9" fill="#fff" stroke="#dde2ec" stroke-width="1.5"/><text x="585" y="119" text-anchor="middle" font-size="11.5" font-weight="800">AVALISTA</text><text x="585" y="135" text-anchor="middle" font-size="10.5" fill="#5b6478">garantiza el pago por otro</text>
+  </svg>
+  <p class="mini" style="margin:3px 0 0">Personas <b>necesarias</b>: librador, librado y tomador. La paga el <b>avalista o el avalado</b>.</p>
+ </div>
+
+ <div class="g2 mb">
+  <div class="card k1">
+   <h3><svg><use href="#i-doc"/></svg>Requisitos y defectos</h3>
+   <ul>
+    <li>Obligatorio: la palabra <b>«letra de cambio»</b> en el texto (siempre), <b>mandato de pagar una suma determinada</b>, <b>firma del librador</b> y vencimiento.</li>
+    <li>Sin vencimiento → <b>a la vista</b>.</li>
+    <li>Sin lugar de emisión → donde <b>firme el librado</b>.</li>
+    <li>Dos cifras en números distintas → vale <b>la menor</b>.</li>
+    <li>Número ≠ letra → vale <b>la escrita en letra</b>.</li>
+    <li>Firma falsa → obliga a los de <b>firmas auténticas</b>. Personas inexistentes: <b>no invalidan</b> a los demás.</li>
+    <li>Representante sin poder → obligado <b>el falso representante</b>.</li>
+    <li><b>Suplemento</b>: hoja adherida que amplía el contenido.</li>
+   </ul>
+  </div>
+  <div class="card k1">
+   <h3><svg><use href="#i-cal"/></svg>Vencimiento, aceptación y pago</h3>
+   <ul>
+    <li>Vence <b>a fecha fija</b>, <b>a la vista</b> o a un <b>plazo desde la vista</b>.</li>
+    <li>A la vista: se paga al presentarla; presentar en <span class="n n1">12 meses</span> máximo.</li>
+    <li>Aceptar = el <b>librado</b> escribe <b>«acepto»</b> y firma.</li>
+    <li>Pago <b>parcial</b>: el tomador <b>no puede rechazarlo</b>.</li>
+    <li>Pago <b>antes</b> del vencimiento: el portador <b>no</b> está obligado a aceptarlo, <b>en ningún caso</b>.</li>
+   </ul>
+   <div class="tip">Parcial <b>sí</b> (hay que aceptarlo); adelantado <b>no</b> (puede negarse).</div>
+  </div>
+ </div>
+
+ <div class="g2 mb">
+  <div class="card k1">
+   <h3><svg><use href="#i-hand"/></svg>Endoso y aval</h3>
+   <ul>
+    <li>Endoso: transmite la letra; escrito <b>en la letra o en el suplemento</b> y firmado por el endosante.</li>
+    <li>Número de endosos: <span class="n n1">ilimitado</span>.</li>
+    <li>Al portador = <b>endoso en blanco</b> (vale).</li>
+    <li>«<b>No a la orden</b>» → no endosable (sí se puede <b>ceder</b>).</li>
+    <li>Aval: una <b>firma en el anverso</b> que no sea del librado ni del librador; por el <b>total o una parte</b>.</li>
+    <li>Aval de una obligación nula: el aval <b>sigue siendo válido</b>.</li>
+   </ul>
+   <div class="trap">Endoso <b>parcial</b>: <b>nulo</b>, nunca. (El pago parcial sí vale.)</div>
+  </div>
+  <div class="card k1">
+   <h3><svg><use href="#i-gavel"/></svg>Impago: protesto y acciones</h3>
+   <ul>
+    <li><b>Protesto</b>: acta <b>notarial</b> que acredita la <b>falta de aceptación o de pago</b>; se puede sustituir por una declaración del <b>librado</b> en la letra, firmada y fechada.</li>
+    <li>«<b>Sin gastos</b>» / «Devolución sin gastos» → <b>no</b> hace falta protesto.</li>
+    <li>Acciones: <b>directa</b> (contra el aceptante) y <b>de regreso</b> (contra <b>librador, endosantes y avalistas</b>).</li>
+    <li>Regreso: requiere letra <b>vencida</b>; antes, solo si el librado está en <b>concurso</b>.</li>
+    <li>Todos responden de forma <b>solidaria</b>.</li>
+   </ul>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 1E01 CHEQUE PAGARÉ PAGOS ============ -->
+<div class="page">
+ <div class="sec s1"><span class="badge">1E01</span><div><h2>Cheque, pagaré y servicios de pago</h2><p>El librado del cheque es siempre un banco · Conformado · Cruzado · Pagaré · RDL 19/2018 · Autenticación reforzada</p></div></div>
+
+ <div class="g2 mb">
+  <div class="card k1">
+   <h3><svg><use href="#i-bank"/></svg>Cheque</h3>
+   <ul>
+    <li>Es un <b>medio de pago</b>, siempre <b>a la vista</b>.</li>
+    <li>Librador: quien lo <b>expide y firma</b>. Librado: <b>siempre un banco</b> y su <b>nombre</b> es imprescindible.</li>
+    <li>Nominativo → <b>endoso</b>. Al portador → <b>simple entrega</b>.</li>
+    <li>Sin lugar de pago → el de <b>emisión</b>.</li>
+    <li>Pago parcial: <b>no puede rehusarse</b>. Endoso parcial: <b>nunca</b>.</li>
+    <li>Aval: «<b>por aval</b>» + firma; si no dice a quién, avala al <b>librador</b>. No puede avalar el <b>banco librado</b>.</li>
+    <li>Cheque falso sin culpa del librador: responde el <b>banco (librado)</b>.</li>
+    <li>Impago: <b>protesto notarial</b>.</li>
+   </ul>
+  </div>
+  <div class="card k1">
+   <h3><svg><use href="#i-check"/></svg>Tipos de cheque</h3>
+   <div class="g2">
+    <div class="tile t1"><span class="big" style="font-size:12pt">Conformado</span><span class="lbl">el banco certifica <b>autenticidad y fondos</b> (= cheque «con aval del banco»)</span></div>
+    <div class="tile t1"><span class="big" style="font-size:12pt">Cruzado</span><span class="lbl">solo se paga <b>a un banco o a un cliente suyo</b>, ingresándolo en cuenta</span></div>
+   </div>
+   <div class="tile t1" style="margin-top:6px"><span class="big" style="font-size:12pt">«Para abonar en cuenta»</span><span class="lbl"><b>no</b> se puede cobrar en efectivo</span></div>
+   <h3 style="margin-top:8px"><svg><use href="#i-pen"/></svg>Pagaré</h3>
+   <ul>
+    <li>El <b>firmante</b> lo emite y es quien <b>paga</b>; su firma es necesaria <b>en todo caso</b>.</li>
+    <li>Queda obligado igual que el <b>aceptante de una letra</b>.</li>
+    <li>Se transmite por <b>endoso</b>; sin vencimiento → <b>a la vista</b>.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="card k1">
+  <h3><svg><use href="#i-scale"/></svg>Letra · cheque · pagaré: la diferencia clave</h3>
+  <table>
+   <thead><tr><th style="background:var(--c1);border-radius:8px 0 0 0"></th><th style="background:var(--c1)">Letra de cambio</th><th style="background:var(--c1)">Cheque</th><th style="background:var(--c1);border-radius:0 8px 0 0">Pagaré</th></tr></thead>
+   <tbody>
+    <tr><td><b>Quién paga</b></td><td>El <b>librado</b> (cualquiera)</td><td>El librado = <b>un banco</b></td><td>El propio <b>firmante</b></td></tr>
+    <tr><td><b>Personas</b></td><td>3: librador, librado, tomador</td><td>3: librador, banco, tenedor</td><td>2: firmante y tomador</td></tr>
+    <tr><td><b>Vencimiento</b></td><td>Fecha fija o a la vista (a plazo)</td><td><b>Siempre a la vista</b></td><td>Fecha fija; sin fecha, a la vista</td></tr>
+    <tr><td><b>Sirve para</b></td><td>Pago <b>a plazo</b> y crédito</td><td><b>Medio de pago</b></td><td>Promesa de pago</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="g2 mb">
+  <div class="card k1">
+   <h3><svg><use href="#i-card"/></svg>Servicios de pago (RDL 19/2018)</h3>
+   <ul>
+    <li>Servicios: <b>ingreso y retirada de efectivo, operaciones de pago y transferencias</b>.</li>
+    <li>Beneficiario: <b>destinatario</b> de los fondos.</li>
+    <li>Fecha de valor: la que se usa para calcular <b>intereses</b>.</li>
+    <li>Autenticación: comprobar la <b>identidad</b> del usuario.</li>
+   </ul>
+   <div class="tile t1" style="margin-top:4px"><span class="big" style="font-size:12pt">Reforzada = al menos 2 de 3</span><span class="lbl"><b>conocimiento</b> (algo que sabes: PIN) · <b>posesión</b> (algo que tienes: móvil) · <b>inherencia</b> (algo que eres: huella)</span></div>
+  </div>
+  <div class="card k1">
+   <h3><svg><use href="#i-doc"/></svg>Contrato, órdenes y reclamaciones</h3>
+   <ul>
+    <li>Información previa: <b>gratis</b>; probar que se dio corresponde al <b>proveedor</b>.</li>
+    <li>Cambios del contrato: individualizados y con <span class="n n1">2 meses</span> de antelación; unilaterales solo si son <b>más favorables</b>.</li>
+    <li>Tipos de interés y de cambio: aplicación <b>inmediata</b> si se pactó.</li>
+    <li>El usuario resuelve <b>cuando quiera y sin preaviso</b>.</li>
+    <li>Bloqueo: solo por <b>seguridad, sospecha de fraude o crédito superado</b>.</li>
+    <li>Operación que el usuario niega: la prueba es del <b>proveedor</b>.</li>
+    <li>Reclamaciones: <b>Servicio de Atención al Cliente</b> (obligatorio).</li>
+   </ul>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 1E02 FINANCIACIÓN ============ -->
+<div class="page">
+ <div class="sec s1"><span class="badge">1E02</span><div><h2>Financiación: tarjetas, crédito, descuento, leasing y factoring</h2><p>Revolving · Interés fijo o variable · Apertura de crédito · Descuento · Leasing ≠ renting · Factoring con o sin recurso</p></div></div>
+
+ <div class="g2 mb">
+  <div class="card k1">
+   <h3><svg><use href="#i-card"/></svg>Tarjetas de crédito</h3>
+   <ul>
+    <li>Crédito <b>sin duración determinada</b>; se devuelve <b>de una vez o en cuotas fijas</b>.</li>
+    <li>Comisiones: <b>sacar efectivo, pago aplazado e intereses de demora</b>.</li>
+    <li><b>Revolving</b>: es <b>de crédito</b>; el crédito baja con los cargos y <b>se repone con los abonos</b>; se paga en <b>cuotas mensuales con intereses</b>.</li>
+   </ul>
+  </div>
+  <div class="card k1">
+   <h3><svg><use href="#i-bank"/></svg>Créditos bancarios</h3>
+   <ul>
+    <li>Interés <b>fijo o variable</b>; el variable cambia según un <b>índice de referencia</b>.</li>
+    <li><b>Apertura de crédito</b>: el banco <b>pone a disposición</b> una suma; intereses <b>solo sobre lo dispuesto</b>.</li>
+   </ul>
+   <div class="tip">Préstamo = te dan todo y pagas por todo. Crédito = un «saldo» y pagas solo por lo que usas.</div>
+  </div>
+ </div>
+
+ <div class="card k1">
+  <h3><svg><use href="#i-euro"/></svg>Descuento bancario</h3>
+  <svg viewBox="0 0 700 92" class="diag svgtxt">
+   <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6d4bd8"/></marker></defs>
+   <rect x="4" y="10" width="180" height="58" rx="10" fill="#efeafe"/><text x="94" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#6d4bd8">TRANSPORTISTA</text><text x="94" y="52" text-anchor="middle" font-size="11">tiene una factura a 90 días</text>
+   <rect x="260" y="10" width="180" height="58" rx="10" fill="#6d4bd8"/><text x="350" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">BANCO</text><text x="350" y="52" text-anchor="middle" font-size="11" fill="#fff">pasa a ser el titular del crédito</text>
+   <rect x="516" y="10" width="180" height="58" rx="10" fill="#efeafe"/><text x="606" y="34" text-anchor="middle" font-size="12.5" font-weight="800" fill="#6d4bd8">CLIENTE</text><text x="606" y="52" text-anchor="middle" font-size="11">paga al vencer</text>
+   <path d="M186 30h70" stroke="#6d4bd8" stroke-width="3" marker-end="url(#a2)"/><text x="221" y="23" text-anchor="middle" font-size="10" font-weight="800">cede crédito</text>
+   <path d="M258 52h-70" stroke="#0f9d58" stroke-width="3" marker-end="url(#a2)"/><text x="221" y="82" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f9d58">anticipa YA (menos intereses)</text>
+   <path d="M514 40h-70" stroke="#6d4bd8" stroke-width="3" marker-end="url(#a2)"/><text x="479" y="33" text-anchor="middle" font-size="10" font-weight="800">paga</text>
+  </svg>
+  <ul>
+   <li>Anticipa efectivo sobre un <b>crédito no vencido frente a un tercero</b>. Obligación del banco: <b>entregar el dinero</b>.</li>
+   <li>Cláusula habitual: <b>a qué clientes</b> se aplica; puede rechazar créditos si se <b>pactó en el contrato</b>.</li>
+   <li>Coste para el cedente: <b>no cobra la totalidad</b> de la deuda. Los intereses son <b>gastos financieros</b>.</li>
+  </ul>
+ </div>
+
+ <div class="g2 mb">
+  <div class="card k1">
+   <h3><svg><use href="#i-truck"/></svg>Leasing (arrendamiento financiero)</h3>
+   <ul>
+    <li>Arrendamiento <b>con opción de compra</b>; objeto: <b>ceder el uso</b>.</li>
+    <li>Propietario: el <b>arrendador</b>. Arrendatario: <b>quien lo usa</b>.</li>
+    <li>La propiedad pasa <b>al terminar</b> el contrato, si ejerce la opción.</li>
+    <li>Si no compra: el arrendador puede <b>alquilarlo o cederlo a otro</b>. No hay obligación de recompra, destrucción ni venta.</li>
+    <li>Concurso del arrendatario: el bien <b>no entra en la masa</b>.</li>
+   </ul>
+   <div class="trap">Leasing vs renting: la diferencia es <b>la opción de compra</b>.</div>
+  </div>
+  <div class="card k1">
+   <h3><svg><use href="#i-doc"/></svg>Factoring</h3>
+   <ul>
+    <li><b>Cesión de créditos</b> sin necesidad del <b>consentimiento del deudor</b>.</li>
+    <li>El factor <b>gestiona y cobra</b> los créditos como propietario; puede además <b>anticipar fondos</b>.</li>
+   </ul>
+   <div class="g2" style="margin-top:4px">
+    <div class="tile t1"><span class="big" style="font-size:12pt">Con recurso</span><span class="lbl">si el deudor no paga, el factor <b>recupera</b> lo que te adelantó</span></div>
+    <div class="tile t1"><span class="big" style="font-size:12pt">Sin recurso</span><span class="lbl">el factor <b>asume el riesgo</b> de insolvencia</span></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 1E02 GARANTÍAS ============ -->
+<div class="page">
+ <div class="sec s1"><span class="badge">1E02</span><div><h2>Garantías: fianza e hipotecas</h2><p>Fiador · Beneficio de excusión · Fianza mercantil · Hipoteca inmobiliaria · Hipoteca mobiliaria del camión</p></div></div>
+
+ <div class="card k1">
+  <h3><svg><use href="#i-person"/></svg>Fianza (Código Civil 1822 y siguientes)</h3>
+  <div class="g2">
+   <div>
+    <ul>
+     <li>Sujetos: <b>fiador, acreedor y deudor</b>.</li>
+     <li>El fiador paga <b>si el deudor no paga</b>.</li>
+     <li>Consentimiento del deudor: <b>no hace falta</b>.</li>
+     <li>Requisito: una <b>obligación válida</b>; se pueden afianzar <b>deudas futuras</b> de importe aún desconocido.</li>
+     <li>Cuantía: <b>lo mismo o menos</b>, nunca más; si se obliga a más, se <b>reduce</b> al límite de la deuda.</li>
+     <li>No se presume: <b>siempre expresa</b>.</li>
+     <li>Varios fiadores: cada uno responde <b>de su parte</b>.</li>
+     <li>Si el fiador paga antes una deuda a plazo: no reclama hasta el <b>vencimiento</b>.</li>
+     <li>Se extingue <b>a la vez</b> que la del deudor.</li>
+    </ul>
+   </div>
+   <div>
+    <div class="tile t1"><span class="big" style="font-size:12pt">Beneficio de excusión</span><span class="lbl">el fiador <b>no paga</b> hasta que se hayan agotado los <b>bienes del deudor</b></span></div>
+    <div class="no" style="margin-top:5px">No hay excusión si: hay <b>renuncia expresa</b>, el deudor está en <b>concurso</b> o el fiador es <b>solidario</b>.</div>
+    <div class="card" style="margin-top:6px;background:var(--c1s);border:0">
+     <b style="color:var(--c1)">Fianza mercantil</b>
+     <ul><li>Asegura un <b>contrato mercantil</b>.</li><li>Por <b>escrito</b>.</li><li>El fiador <b>no necesita ser comerciante</b>.</li><li><b>Gratuita salvo pacto</b>.</li></ul>
+    </div>
+   </div>
+  </div>
+ </div>
+
+ <div class="g2 mb">
+  <div class="card k1">
+   <h3><svg><use href="#i-house"/></svg>Hipoteca inmobiliaria</h3>
+   <ul>
+    <li>Asegura una <b>obligación principal</b>; la cosa debe <b>pertenecer a quien la hipoteca</b>.</li>
+    <li>Vincula los bienes <b>sea quien sea el poseedor</b>.</li>
+    <li>Hipotecables: <b>inmuebles y derechos reales</b>, el <b>usufructo</b> por contrato y la <b>servidumbre de aguas</b>. Otras servidumbres: solo <b>con el predio dominante</b>.</li>
+    <li>Se puede volver a hipotecar <b>aunque se pactara no hacerlo</b>.</li>
+    <li>Intereses cubiertos (salvo pacto): <span class="n n1">2 años</span> + la parte del año en curso; tope <span class="n n1">5 anualidades</span>.</li>
+    <li>En cuenta de crédito: deben constar los <b>plazos de liquidación</b>.</li>
+    <li>Se constituye con <b>escritura pública + inscripción en el Registro de la Propiedad</b>.</li>
+    <li>Vale pactar que <b>solo respondan los bienes hipotecados</b>.</li>
+   </ul>
+  </div>
+  <div class="card k1">
+   <h3><svg><use href="#i-truck"/></svg>Hipoteca mobiliaria (el camión)</h3>
+   <ul>
+    <li>Sobre <b>automóviles, maquinaria, propiedad intelectual, establecimientos mercantiles</b>…</li>
+    <li>El camión: <b>escritura pública de hipoteca mobiliaria</b> + <b>inscripción en el Registro</b>.</li>
+    <li>El notario la <b>anota en el permiso de circulación</b>.</li>
+    <li>Venderlo: <b>consentimiento previo del acreedor</b>.</li>
+    <li>Sacarlo de España: también con <b>consentimiento del acreedor</b>.</li>
+    <li>Seguro obligatorio contra <b>robo, hurto o extravío</b>. El deudor debe <b>conservarlo</b>.</li>
+    <li>Establecimiento mercantil: notificar por <b>acta notarial</b> al dueño o arrendador del local; incluye <b>propiedad industrial e intelectual, mobiliario y nombre comercial</b>.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="tip">Fianza = una <b>persona</b> responde por otra. Hipoteca = una <b>cosa</b> responde de la deuda (y se inscribe).</div>
+</div>
+
+<!-- ============ 1E03 BALANCE (1) ============ -->
+<div class="page">
+ <div class="sec s2"><span class="badge">1E03</span><div><h2>El Balance: Activo = Pasivo + Patrimonio neto</h2><p>Bienes y derechos · Deudas · Financiación propia · Corriente / no corriente · 12 meses</p></div></div>
+
+ <div class="card k2">
+  <h3><svg><use href="#i-scale"/></svg>El Balance en un dibujo</h3>
+  <div class="bal">
+   <div class="hd l">ACTIVO · bienes y derechos (en qué lo empleo)</div><div class="hd">PATRIMONIO NETO + PASIVO (de dónde sale el dinero)</div>
+   <div class="bx l"><b style="color:var(--c2)">Activo NO corriente</b> (inmovilizado, dura &gt; 1 año)<br>
+    <span class="mini">• Material: <b>camiones</b>, edificios, maquinaria, mobiliario<br>• Intangible: <b>fondo de comercio, derechos de traspaso, aplicaciones informáticas</b>, patentes, marcas<br>• Participaciones en otras empresas <b>con permanencia</b>, inversiones financieras &gt; 1 año</span></div>
+   <div class="bx"><b style="color:var(--c2)">Patrimonio neto</b> (financiación <b>propia</b>)<br>
+    <span class="mini">• <b>Capital social</b> (aportaciones del empresario) · <b>Reservas</b> (también las estatutarias) · <b>Remanente</b><br>• Resultado: el <b>beneficio suma</b>, la <b>pérdida resta</b></span></div>
+   <div class="bx l"><b style="color:var(--c2)">Activo corriente</b> (≤ 12 meses)<br>
+    <span class="mini">• <b>Existencias</b>: mercaderías<br>• <b>Deudores comerciales</b>: clientes, deudores diversos, efectos <b>a cobrar</b>, portes pendientes de cobro, <b>clientes de dudoso cobro</b>, <b>anticipos a proveedores</b><br>• <b>Efectivo</b>: caja, bancos, divisas (= tesorería)<br>• Activos no corrientes <b>mantenidos para la venta</b></span></div>
+   <div class="bx"><b style="color:var(--c2)">Pasivo</b> (deudas con <b>terceros</b>)<br>
+    <span class="mini">• No corriente: préstamos a largo, <b>obligaciones / empréstitos</b><br>• Corriente: <b>proveedores</b>, acreedores, efectos <b>a pagar</b>, créditos a corto<br>• <b>Provisiones</b>: riesgos <b>ciertos</b> de cuantía o fecha <b>inciertas</b></span></div>
+  </div>
+  <div class="g3" style="margin-top:6px">
+   <div class="tile t2"><span class="big" style="font-size:12.5pt">Activo: ↑ disponibilidad</span><span class="lbl">se ordena de <b>menor a mayor disponibilidad</b></span></div>
+   <div class="tile t2"><span class="big" style="font-size:12.5pt">Pasivo: ↑ exigibilidad</span><span class="lbl">se ordena de <b>menor a mayor exigibilidad</b></span></div>
+   <div class="tile t2"><span class="big">12 meses</span><span class="lbl">frontera corto / largo plazo · ciclo normal de explotación</span></div>
+  </div>
+ </div>
+
+ <div class="g2 mb">
+  <div class="card k2">
+   <h3><svg><use href="#i-warn"/></svg>Lo que NO está en el Balance</h3>
+   <div class="no">Las cuentas de <b>gastos e ingresos</b>: pasan su saldo a la <b>Cuenta de Pérdidas y Ganancias</b>.</div>
+   <div class="no">Los <b>tributos</b>.</div>
+   <div class="no">Las partidas <b>sin importe</b>.</div>
+   <div class="yes">Sí están: derechos de traspaso, clientes de dudoso cobro, anticipos a proveedores.</div>
+   <div class="trap"><b>Proveedores</b> (Pasivo) y <b>Deudores</b> (Activo) <b>no</b> son lo mismo. Clientes = compradores <b>habituales</b>; deudores = los que <b>no</b> son clientes.</div>
+  </div>
+  <div class="card k2">
+   <h3><svg><use href="#i-euro"/></svg>Fuentes de financiación</h3>
+   <ul>
+    <li>Por su <b>procedencia</b>: <b>recursos propios y ajenos</b>.</li>
+    <li>Por su <b>exigibilidad</b>: <b>Pasivo corriente y no corriente</b>.</li>
+    <li>Menos exigibles: <b>Capital, Reservas y Empréstitos de obligaciones</b>.</li>
+    <li>Fondos propios = <b>capital + reservas</b> (+ resultado).</li>
+    <li>Remanente: beneficios <b>no aplicados ni repartidos</b>.</li>
+   </ul>
+   <div class="tip">Activo = lo que <b>tengo</b>. Pasivo = lo que <b>debo</b>. Neto = lo que es <b>mío</b>.</div>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 1E03 BALANCE (2) ============ -->
+<div class="page">
+ <div class="sec s2"><span class="badge">1E03</span><div><h2>Balance: valoración, formulación y modelos</h2><p>Coste histórico · Valor razonable · Valor neto realizable · Valor residual · Normal / abreviado / Pymes</p></div></div>
+
+ <div class="card k2">
+  <h3><svg><use href="#i-calc"/></svg>Criterios de valoración (qué valor es cada uno)</h3>
+  <table>
+   <thead><tr><th style="background:var(--c2);border-radius:8px 0 0 0;width:26%">Valor</th><th style="background:var(--c2);border-radius:0 8px 0 0">Qué es</th></tr></thead>
+   <tbody>
+    <tr><td><b>Coste histórico</b></td><td><b>Precio de adquisición</b> o <b>coste de producción</b>. El de un vehículo: el <b>precio al que se compró</b>. Así se valoran las <b>existencias</b>.</td></tr>
+    <tr><td><b>Valor razonable</b></td><td>Lo que se recibiría por su <b>venta</b> entre participantes del mercado.</td></tr>
+    <tr><td><b>Valor neto realizable</b></td><td>Lo que se obtiene por <b>venderlo</b> en el curso normal del negocio <b>menos los costes</b> de venderlo.</td></tr>
+    <tr><td><b>Valor actual</b></td><td><b>Flujos de efectivo futuros actualizados</b> a un tipo de descuento.</td></tr>
+    <tr><td><b>Valor contable</b></td><td>Activo: importe en Balance <b>menos amortizaciones acumuladas y deterioros</b>. Pasivo: importe <b>neto</b>.</td></tr>
+    <tr><td><b>Valor residual</b></td><td>Lo que se obtendría <b>hoy</b> por venderlo con el estado que tendrá <b>al final de su vida útil</b>, <b>menos costes</b>. = lo que esperas sacar por el camión al sustituirlo.</td></tr>
+   </tbody>
+  </table>
+  <p class="mini" style="margin:4px 0 0">Se registra un activo si es <b>probable</b> que dé beneficios y se puede valorar con <b>fiabilidad</b>.</p>
+ </div>
+
+ <div class="g2 mb">
+  <div class="card k2">
+   <h3><svg><use href="#i-truck"/></svg>Valoración inicial del inmovilizado</h3>
+   <ul>
+    <li>Impuestos indirectos (IVA): se suman solo si <b>no se recuperan</b> de Hacienda.</li>
+    <li>Gastos de puesta en funcionamiento: <b>todos</b>.</li>
+    <li>Transporte de materias primas: <b>íntegro</b>.</li>
+    <li>Costes indirectos: <b>en la parte que corresponda</b>.</li>
+    <li>Obligaciones asumidas: si dan lugar a <b>provisiones</b>.</li>
+   </ul>
+  </div>
+  <div class="card k2">
+   <h3><svg><use href="#i-doc"/></svg>Cómo se presenta</h3>
+   <ul>
+    <li>Identificar: <b>denominación, empresa y ejercicio</b>.</li>
+    <li>Cifras del ejercicio <b>y del anterior</b>.</li>
+    <li>Se pueden <b>añadir</b> partidas no previstas y <b>agrupar</b> las irrelevantes o si da <b>claridad</b>.</li>
+    <li>Empresas del grupo: <b>separadas</b>. UTE: <b>integradas</b>, con desglose en la <b>Memoria</b>.</li>
+    <li>Amortizaciones y deterioros: en el <b>Activo restando</b> al elemento.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="card k2">
+  <h3><svg><use href="#i-check"/></svg>Modelos del PGC (vale igual para la Cuenta de PyG)</h3>
+  <div class="g3">
+   <div class="tile t2"><span class="big" style="font-size:13pt">Normal</span><span class="lbl">lo puede usar <b>cualquier empresa</b></span></div>
+   <div class="tile t2"><span class="big" style="font-size:13pt">Abreviado</span><span class="lbl"><b>cualquier empresa individual</b>; las SA, cumpliendo requisitos <b>2 ejercicios seguidos</b></span></div>
+   <div class="tile t2"><span class="big" style="font-size:13pt">Pymes</span><span class="lbl"><b>requisitos cuantitativos</b> + aplicar el plan <b>íntegro</b> (RD 1515/2007)</span></div>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 1E04 PYG ============ -->
+<div class="page">
+ <div class="sec s2"><span class="badge">1E04</span><div><h2>Cuenta de Pérdidas y Ganancias</h2><p>Solo ingresos y gastos · Devengo · Resultado de explotación + financiero = antes de impuestos · Maduración</p></div></div>
+
+ <div class="card k2">
+  <h3><svg><use href="#i-chart"/></svg>La escalera de la PyG</h3>
+  <svg viewBox="0 0 700 150" class="diag svgtxt">
+   <rect x="4" y="6" width="330" height="40" rx="8" fill="#e7f0ff"/><text x="16" y="24" font-size="12" font-weight="800" fill="#1f6feb">Importe neto de la cifra de negocios</text><text x="16" y="39" font-size="10.5">ventas − bonificaciones − impuestos repercutidos</text>
+   <rect x="4" y="52" width="330" height="40" rx="8" fill="#e7f0ff"/><text x="16" y="70" font-size="12" font-weight="800" fill="#d6336c">− Gastos de explotación</text><text x="16" y="85" font-size="10.5">aprovisionamientos, personal, amortización, suministros…</text>
+   <rect x="4" y="98" width="330" height="46" rx="8" fill="#1f6feb"/><text x="169" y="118" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">= RESULTADO DE EXPLOTACIÓN</text><text x="169" y="135" text-anchor="middle" font-size="10.5" fill="#fff">la actividad ordinaria</text>
+   <text x="352" y="126" font-size="22" font-weight="900" fill="#1f6feb">+</text>
+   <rect x="372" y="98" width="150" height="46" rx="8" fill="#e7f0ff"/><text x="447" y="117" text-anchor="middle" font-size="12" font-weight="800" fill="#1f6feb">Resultado</text><text x="447" y="133" text-anchor="middle" font-size="12" font-weight="800" fill="#1f6feb">financiero</text>
+   <text x="530" y="126" font-size="22" font-weight="900" fill="#1f6feb">=</text>
+   <rect x="552" y="98" width="144" height="46" rx="8" fill="#1c2333"/><text x="624" y="117" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Antes de</text><text x="624" y="133" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">impuestos</text>
+   <rect x="372" y="6" width="324" height="86" rx="8" fill="#fff" stroke="#dde2ec" stroke-width="1.5"/><text x="384" y="26" font-size="11.5" font-weight="800" fill="#1f6feb">Financiero (fuera de explotación):</text><text x="384" y="44" font-size="10.5">• intereses de préstamos</text><text x="384" y="60" font-size="10.5">• intereses por descuento de efectos</text><text x="384" y="76" font-size="10.5">• intereses de obligaciones y bonos</text>
+  </svg>
+ </div>
+
+ <div class="g2 mb">
+  <div class="card k2">
+   <h3><svg><use href="#i-euro"/></svg>Ingresos y gastos</h3>
+   <ul>
+    <li>Gasto: <b>aumenta un pasivo</b> o disminuye un activo. Ingreso: <b>aumenta un activo</b> o disminuye un pasivo.</li>
+    <li>Se registran cuando se <b>devengan</b>, no cuando se cobran o pagan.</li>
+    <li>Requisito: cambio en los recursos + <b>valoración fiable</b> (no hace falta que sea duradero).</li>
+    <li>Ingreso por un porte: <b>precio acordado menos descuentos</b>, <b>sin</b> impuestos indirectos.</li>
+   </ul>
+   <div class="no">Devoluciones de compras, <b>pronto pago</b> y <b>rápeles</b> (descuento por volumen): <b>no son gasto</b>, lo <b>reducen</b>.</div>
+  </div>
+  <div class="card k2">
+   <h3><svg><use href="#i-check"/></svg>Dónde va cada cosa</h3>
+   <ul>
+    <li>Sueldos, suministros, arrendamientos, variación de existencias: <b>explotación</b>.</li>
+    <li>Planes de pensiones: <b>gastos de personal</b>.</li>
+    <li>Un <b>incendio</b> (excepcional): en <b>explotación</b>.</li>
+    <li>Alquilar algo como actividad accesoria: <b>otros ingresos de explotación</b>.</li>
+    <li>Aprovisionamientos: compras con signo <b>negativo</b>. Amortización: <b>dotaciones con signo negativo</b>.</li>
+    <li>Trabajos para el propio activo: inmovilizado hecho con <b>medios propios</b>.</li>
+    <li>Impuesto sobre beneficios: <b>impuesto directo</b> sobre el resultado.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="g2 mb">
+  <div class="card k2">
+   <h3><svg><use href="#i-doc"/></svg>Presentación</h3>
+   <ul>
+    <li>Forma parte de las <b>cuentas anuales</b> (CCom 34); su saldo = <b>resultado del ejercicio</b>.</li>
+    <li><b>No</b> recoge bienes, derechos ni obligaciones (bancos, capital, reservas, amortización acumulada).</li>
+    <li>Gastos e ingresos por su <b>naturaleza</b>; cifras del ejercicio <b>y del anterior</b>.</li>
+    <li>Cambiar de criterio: solo con <b>causa justificada</b>, explicada en la <b>memoria</b>.</li>
+    <li>Operaciones <b>interrumpidas</b> separadas: <b>solo en el modelo normal</b>, por su resultado <b>neto de impuestos</b>.</li>
+   </ul>
+  </div>
+  <div class="card k2">
+   <h3><svg><use href="#i-hour"/></svg>Periodo medio de maduración</h3>
+   <p style="margin:0 0 4px">Tiempo que tarda en <b>volver el dinero</b> invertido en la actividad.</p>
+   <div class="tile t2"><span class="big" style="font-size:11.5pt">Financiero = Económico − pago a proveedores</span><span class="lbl">si se <b>acorta</b>, necesitas menos dinero inmovilizado</span></div>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 1E05 RATIOS ============ -->
+<div class="page">
+ <div class="sec s2"><span class="badge">1E05</span><div><h2>Rentabilidad, ratios, inversiones y apalancamiento</h2><p>Liquidez ≈ 2 · Tesorería 1 · Endeudamiento 0,5 · Fondo de maniobra · VAN y TIR · Cash flow</p></div></div>
+
+ <div class="g2 mb">
+  <div class="card k2">
+   <h3><svg><use href="#i-pct"/></svg>Conceptos</h3>
+   <ul>
+    <li>Rentabilidad: <b>beneficio</b> en relación con otra variable.</li>
+    <li>Coste de oportunidad: lo que dejas de ganar en la <b>alternativa</b>.</li>
+    <li><b>Umbral de rentabilidad</b>: beneficio <b>cero</b>; por encima, beneficios. Si suben los <b>costes fijos</b>, el umbral <b>sube</b>.</li>
+    <li>Ratio: <b>cociente</b> entre magnitudes, en <b>tantos por uno</b>; útil visto en el <b>tiempo</b> o comparado con <b>otras empresas</b>.</li>
+    <li>Rotación: veces que una masa cabe en las <b>ventas</b>.</li>
+   </ul>
+  </div>
+  <div class="card k2">
+   <h3><svg><use href="#i-chart"/></svg>Rentabilidad</h3>
+   <div class="tile t2"><span class="big" style="font-size:12pt">Financiera = Beneficio neto / Patrimonio neto</span><span class="lbl">lo que ganan los <b>socios</b> por lo que aportaron</span></div>
+   <div class="tile t2" style="margin-top:5px"><span class="big" style="font-size:12pt">Económica = Beneficio / Activo</span><span class="lbl">lo que rinden <b>todos</b> los activos</span></div>
+   <p class="mini" style="margin:4px 0 0"><b>ROI</b>: rentabilidad de las <b>inversiones realizadas</b>.</p>
+  </div>
+ </div>
+
+ <div class="card k2">
+  <h3><svg><use href="#i-scale"/></svg>Liquidez y solvencia (la tabla que cae)</h3>
+  <table>
+   <thead><tr><th style="background:var(--c2);border-radius:8px 0 0 0;width:28%">Ratio / situación</th><th style="background:var(--c2);width:30%">Fórmula</th><th style="background:var(--c2);border-radius:0 8px 0 0">Valor bueno y qué significa</th></tr></thead>
+   <tbody>
+    <tr><td>Liquidez</td><td>Activo corriente / Pasivo corriente</td><td><b>≈ 2</b> (1,99). Mucho más: activos <b>ociosos</b>. Muy poco: no llegas a pagar.</td></tr>
+    <tr><td>Tesorería</td><td>(Disponible + realizable) / Pasivo corriente</td><td><b>≈ 1</b>. Menos de 1: puede no pagar <b>en plazo</b>.</td></tr>
+    <tr><td>Endeudamiento</td><td>Pasivo / (Neto + Pasivo)</td><td><b>≈ 0,5</b></td></tr>
+    <tr><td>Independencia financiera</td><td>Patrimonio neto / Activo</td><td>Cuanto más, menos dependes de terceros.</td></tr>
+    <tr><td>Fondo de maniobra</td><td>Activo corriente − Pasivo corriente</td><td>Conviene <b>positivo</b>.</td></tr>
+    <tr><td>Suspensión de pagos técnica</td><td>Activo corriente <b>&lt;</b> Pasivo corriente</td><td>No puede pagar a <b>corto</b> plazo.</td></tr>
+    <tr><td>Quiebra técnica</td><td>Activo <b>&lt;</b> Pasivo exigible</td><td>Aunque lo venda todo, <b>no paga</b> sus deudas.</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="g3 mb">
+  <div class="card k2">
+   <h3><svg><use href="#i-euro"/></svg>Cash flow</h3>
+   <p style="margin:0">Corriente de <b>cobros y pagos</b>.</p>
+   <div class="tile t2" style="margin-top:4px"><span class="big" style="font-size:10.5pt">Beneficio neto + amortizaciones + provisiones</span><span class="lbl">cash flow económico: lo que <b>genera</b> la empresa</span></div>
+  </div>
+  <div class="card k2">
+   <h3><svg><use href="#i-calc"/></svg>VAN y TIR</h3>
+   <ul>
+    <li><b>VAN</b>: actualiza los flujos futuros (el <b>tiempo</b> importa); da una <b>cifra</b>. Positivo = <b>aceptable</b>.</li>
+    <li><b>TIR</b>: tasa que <b>iguala</b> entradas y salidas; da un <b>%</b>.</li>
+    <li>Mejor: <b>mayor VAN o TIR</b> y <b>menor plazo</b> de recuperación.</li>
+   </ul>
+  </div>
+  <div class="card k2">
+   <h3><svg><use href="#i-chart"/></svg>Apalancamiento</h3>
+   <ul>
+    <li><b>Operativo</b>: por los <b>costes fijos</b>; amplifica el efecto de las <b>ventas</b> en el beneficio.</li>
+    <li><b>Financiero</b>: por los <b>costes de financiación</b>; amplifica el efecto del beneficio operativo en el <b>neto</b>.</li>
+    <li>Los dos <b>aumentan el riesgo</b>.</li>
+   </ul>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 1E06 PRESUPUESTOS ============ -->
+<div class="page">
+ <div class="sec s2"><span class="badge">1E06</span><div><h2>Presupuestos y control presupuestario</h2><p>Cuantificar los objetivos · Fijo / flexible / maestro · El de ventas es el primero · Desviaciones</p></div></div>
+
+ <div class="g2 mb">
+  <div class="card k2">
+   <h3><svg><use href="#i-calc"/></svg>Qué es</h3>
+   <ul>
+    <li>Expresión <b>cuantitativa de los medios</b> para lograr los objetivos; <b>cuantifica el plan</b>.</li>
+    <li>Planificación = objetivos a <b>largo plazo</b>. Presupuesto = <b>valoración económica a corto plazo</b>.</li>
+    <li>Finalidad: <b>asignar formalmente los recursos</b>, todos.</li>
+    <li>Da un <b>marco objetivo para evaluar</b> departamentos; <b>sí permite controlar</b>.</li>
+    <li>Anual: objetivos a <b>corto plazo</b>, más <b>concreto</b> y ajustado a los recursos.</li>
+    <li>Se valora con <b>datos históricos</b> y <b>estándares</b> de precios y cantidades.</li>
+    <li><b>Coste estándar</b>: coste <b>teórico fijado a priori</b>.</li>
+   </ul>
+  </div>
+  <div class="card k2">
+   <h3><svg><use href="#i-cal"/></svg>Fases</h3>
+   <div class="flow" style="margin:2px 0 8px">
+    <div class="st" style="background:var(--c2s)"><b>1</b>Elaboración</div><div class="ar">›</div>
+    <div class="st" style="background:var(--c2s)"><b>2</b>Aprobación</div><div class="ar">›</div>
+    <div class="st" style="background:var(--c2s)"><b>3</b>Implantación</div><div class="ar">›</div>
+    <div class="st" style="background:var(--c2s)"><b>4</b>Control</div>
+   </div>
+   <div class="g3">
+    <div class="tile t2"><span class="big" style="font-size:11.5pt">Fijo</span><span class="lbl"><b>un solo</b> volumen de actividad</span></div>
+    <div class="tile t2"><span class="big" style="font-size:11.5pt">Flexible</span><span class="lbl"><b>varios</b> volúmenes; se ajusta a la actividad</span></div>
+    <div class="tile t2"><span class="big" style="font-size:11.5pt">Maestro</span><span class="lbl">reúne <b>operativos y financieros</b>, en <b>dinero</b></span></div>
+   </div>
+   <p class="mini" style="margin:4px 0 0">Fijo y flexible <b>pueden revisarse</b> si la estimación falla.</p>
+  </div>
+ </div>
+
+ <div class="card k2">
+  <h3><svg><use href="#i-doc"/></svg>Cada cosa en su presupuesto</h3>
+  <table>
+   <thead><tr><th style="background:var(--c2);border-radius:8px 0 0 0;width:30%">Presupuesto</th><th style="background:var(--c2);border-radius:0 8px 0 0">Qué recoge / dato que cae</th></tr></thead>
+   <tbody>
+    <tr><td>Ventas</td><td><b>Punto de partida</b>; determina el de producción. Separa contado/crédito, por <b>mercados, zonas, centros y productos</b>.</td></tr>
+    <tr><td>Producción</td><td><b>Costes fijos y variables</b> de los procesos.</td></tr>
+    <tr><td>Materias primas</td><td><b>Subordinado al de producción</b>; unidades <b>físicas y monetarias</b>.</td></tr>
+    <tr><td>Mano de obra</td><td>Mano de obra <b>directa</b> + <b>cotizaciones</b> a la Seguridad Social.</td></tr>
+    <tr><td>Costes indirectos</td><td>Separar <b>fijos y variables</b>.</td></tr>
+    <tr><td>Administración y gastos de venta</td><td>La <b>publicidad</b>.</td></tr>
+    <tr><td>Capital</td><td>Los <b>proyectos de inversión</b> del ejercicio.</td></tr>
+    <tr><td>Financiero (tesorería)</td><td>La <b>previsión de flujos de caja</b>.</td></tr>
+    <tr><td>Cuenta de resultados previsional</td><td>La <b>proyección de resultados</b>.</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="card k2">
+  <h3><svg><use href="#i-warn"/></svg>Control y desviaciones</h3>
+  <div class="g2">
+   <ul>
+    <li>Control: comparar <b>lo real con lo presupuestado</b>, buscar la causa y <b>tomar medidas</b>.</li>
+    <li>Desviación: <b>ejecución real − previsión</b>.</li>
+    <li>En eficiencia: recursos <b>presupuestados vs consumidos</b>.</li>
+   </ul>
+   <ul>
+    <li>Causas: <b>fallos de ejecución, previsiones incorrectas y cambios posteriores</b>.</li>
+    <li>Análisis: su <b>importe</b>, su <b>causa</b> y <b>quién es responsable</b>.</li>
+   </ul>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 1E07 COSTES (1) ============ -->
+<div class="page">
+ <div class="sec s3"><span class="badge">1E07</span><div><h2>Costes del transporte</h2><p>Coste ≠ gasto ≠ pago · Fijos / variables · Directos / indirectos · Qué es cada coste del camión · Observatorio</p></div></div>
+
+ <div class="card k3">
+  <h3><svg><use href="#i-scale"/></svg>Tres palabras que no son lo mismo</h3>
+  <div class="g3">
+   <div class="tile t3"><span class="big">Gasto</span><span class="lbl"><b>adquirir</b> recursos (comprar un lote de repuestos)</span></div>
+   <div class="tile t3"><span class="big">Coste</span><span class="lbl"><b>consumir</b> recursos en la producción (usar esos repuestos)</span></div>
+   <div class="tile t3"><span class="big">Pago</span><span class="lbl"><b>salida de dinero</b></span></div>
+  </div>
+  <div class="g2" style="margin-top:5px">
+   <ul>
+    <li>El estudio de costes sirve para <b>fijar el precio</b> y <b>decidir entre alternativas</b> (contabilidad <b>interna</b>).</li>
+    <li>Objetivo: <b>reducir y racionalizar</b> los costes.</li>
+    <li>Coste medio unitario = <b>coste total / actividad</b>. Si supera al precio: <b>imposible</b> ganar.</li>
+   </ul>
+   <ul>
+    <li>Coste <b>marginal</b>: el de la <b>última unidad</b> producida.</li>
+    <li>Coste de <b>oportunidad</b>: beneficio al que <b>renuncias</b>.</li>
+    <li>Coste de <b>reposición</b>: precio de un vehículo <b>igual</b> que lo sustituya.</li>
+    <li>Coste de <b>financiación</b>: <b>intereses</b> del dinero ajeno del camión.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="card k3">
+  <h3><svg><use href="#i-truck"/></svg>¿Fijo o variable? Los costes del camión</h3>
+  <div class="g2">
+   <div style="background:var(--c3s);border-radius:10px;padding:7px 9px">
+    <b style="color:var(--c3);font-size:11pt">FIJOS</b> <span class="mini">— se pagan aunque el camión no ruede</span>
+    <ul>
+     <li><b>Salarios</b> del conductor (todos)</li>
+     <li><b>Amortización</b></li>
+     <li><b>Seguros</b> del vehículo (también el obligatorio)</li>
+     <li><b>Intereses</b> del préstamo del camión</li>
+     <li><b>ITV</b></li>
+    </ul>
+    <p class="mini" style="margin:3px 0 0">Fijo en un período, no para siempre. Se dividen en <b>irreversibles y discrecionales</b>.</p>
+   </div>
+   <div style="background:#fff;border:1.5px solid var(--c3);border-radius:10px;padding:7px 9px">
+    <b style="color:var(--c3);font-size:11pt">VARIABLES</b> <span class="mini">— dependen de los kilómetros y servicios</span>
+    <ul>
+     <li><b>Gasóleo</b> (también el del equipo de frío)</li>
+     <li><b>Neumáticos</b>, <b>lubricantes</b>, <b>filtros</b></li>
+     <li><b>Reparaciones</b>, conservación y <b>averías</b></li>
+     <li><b>Dietas</b>, <b>peajes</b>, <b>ferri</b>, propinas</li>
+     <li><b>Seguro de mercancías por viaje</b></li>
+    </ul>
+    <p class="mini" style="margin:3px 0 0"><b>Semivariables</b>: no desaparecen aunque la actividad sea cero.</p>
+   </div>
+  </div>
+  <div class="trap">La nómina del conductor es <b>fija</b> (se paga haya o no servicios). Solo sería variable con <b>despido libre</b> en temporada baja.</div>
+ </div>
+
+ <div class="g2 mb">
+  <div class="card k3">
+   <h3><svg><use href="#i-org"/></svg>Directos e indirectos</h3>
+   <ul>
+    <li><b>Directos</b>: ligados al servicio, <b>fáciles de identificar</b>; se dividen en fijos y variables. El gasóleo es <b>directo y variable</b>.</li>
+    <li><b>Indirectos</b>: <b>comunes a varios servicios</b> (sin límite); necesitan una <b>tasa de reparto</b>: <b>administración</b>, infraestructura, comercialización, material de oficina.</li>
+    <li>Otras clasificaciones válidas: <b>privados / sociales</b> (los sociales vienen del uso de <b>bienes públicos</b>), <b>relevantes / irrelevantes</b>, y por factores: <b>materias primas, mano de obra y generales</b>.</li>
+   </ul>
+   <p class="mini" style="margin:3px 0 0">La básica en transporte: <b>fijos y variables</b>.</p>
+  </div>
+  <div class="card k3">
+   <h3><svg><use href="#i-person"/></svg>Modelos de costes y mano de obra</h3>
+   <ul>
+    <li>Modelos: <b>orgánicos</b> (según la estructura) e <b>inorgánicos</b>. El orgánico tiene <b>4 fases</b> (incluye imputación y periodificación); la de <b>localización</b> reparte por <b>centros de coste</b>.</li>
+    <li>Mano de obra: unidad más usada, el <b>coste por hora</b>; tiempos de <b>presencia, trabajo y muerto</b>.</li>
+    <li>Absentismo: tiempo de presencia en que <b>falta</b>. Productividad = <b>producción / horas</b>.</li>
+   </ul>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 1E07 COSTES (2) AMORTIZACIÓN ============ -->
+<div class="page">
+ <div class="sec s3"><span class="badge">1E07</span><div><h2>Amortización, financiación y observatorio de costes</h2><p>Depreciación · Valor amortizable = adquisición − residual · Lineal, dígitos, porcentaje constante 11 % · ACOTRAM</p></div></div>
+
+ <div class="card k3">
+  <h3><svg><use href="#i-chart"/></svg>Amortizar un camión, paso a paso</h3>
+  <svg viewBox="0 0 700 120" class="diag svgtxt">
+   <rect x="4" y="8" width="160" height="60" rx="10" fill="#fff0e6"/><text x="84" y="32" text-anchor="middle" font-size="12" font-weight="800" fill="#e8590c">Precio de compra</text><text x="84" y="54" text-anchor="middle" font-size="18" font-weight="900" fill="#1c2333">120.000 €</text>
+   <text x="180" y="46" font-size="22" font-weight="900" fill="#e8590c">−</text>
+   <rect x="204" y="8" width="160" height="60" rx="10" fill="#fff0e6"/><text x="284" y="32" text-anchor="middle" font-size="12" font-weight="800" fill="#e8590c">Valor residual</text><text x="284" y="54" text-anchor="middle" font-size="18" font-weight="900" fill="#1c2333">20.000 €</text>
+   <text x="380" y="46" font-size="22" font-weight="900" fill="#e8590c">=</text>
+   <rect x="404" y="8" width="160" height="60" rx="10" fill="#e8590c"/><text x="484" y="32" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Valor amortizable</text><text x="484" y="54" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">100.000 €</text>
+   <text x="580" y="46" font-size="22" font-weight="900" fill="#e8590c">÷ 5</text>
+   <rect x="4" y="80" width="692" height="34" rx="9" fill="#fff" stroke="#e8590c" stroke-width="2"/>
+   <text x="350" y="102" text-anchor="middle" font-size="13" font-weight="800" fill="#1c2333">Lineal: <tspan fill="#e8590c">20.000 € al año</tspan> · si empieza a funcionar el 1 de julio, el primer año <tspan fill="#e8590c">media cuota</tspan></text>
+  </svg>
+  <div class="g2" style="margin-top:4px">
+   <ul>
+    <li><b>Depreciación</b>: pérdida de valor por el <b>uso, los avances técnicos (obsolescencia) y el paso del tiempo</b>.</li>
+    <li>Solo se deprecia lo que sirve <b>varios ejercicios</b>.</li>
+    <li><b>Amortización</b>: su reflejo contable; se amortiza el inmovilizado <b>material e intangible</b>, <b>elemento por elemento</b>.</li>
+    <li>Empieza al <b>entrar en funcionamiento</b> (no al comprarlo, aunque sea al contado).</li>
+   </ul>
+   <ul>
+    <li><b>No supone desembolso</b>; mete la depreciación en el coste, <b>evita la descapitalización</b> y facilita la <b>reposición</b>.</li>
+    <li>Amortización + beneficios retenidos = <b>autofinanciación</b>.</li>
+    <li>Terrenos: <b>no</b> se amortizan. Leasing: por el <b>valor reconocido</b> del activo.</li>
+    <li>Partes por separado: <b>coste significativo y vida útil distinta</b>, las dos.</li>
+    <li>Coste de reposición como base: solo para <b>control interno</b>.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="g2 mb">
+  <div class="card k3">
+   <h3><svg><use href="#i-calc"/></svg>Métodos</h3>
+   <ul>
+    <li><b>Lineal</b>: misma cuota cada año; coeficiente máximo de la <b>tabla oficial</b>.</li>
+    <li><b>Decreciente</b>: más en los <b>primeros</b> años.</li>
+    <li><b>Creciente</b>: menos al principio; si pierde más valor <b>al final</b>.</li>
+    <li><b>Números dígitos</b>: creciente o decreciente. Decreciente: el dígito mayor al <b>primer año</b>; creciente: al <b>último</b>.</li>
+    <li><b>Porcentaje constante</b>: sobre el <b>valor pendiente</b>; nunca menos del <span class="n n3">11 %</span>.</li>
+    <li>Reparto por <b>vida útil, horas de funcionamiento o nº de servicios</b>.</li>
+   </ul>
+  </div>
+  <div class="card k3">
+   <h3><svg><use href="#i-doc"/></svg>Fiscal (RD 634/2015)</h3>
+   <ul>
+    <li>Bienes <b>usados</b>: hasta el <b>doble</b> del máximo de tablas.</li>
+    <li>Mejoras: siguen con el <b>sistema que tenían</b>.</li>
+    <li>Edificios: sin el <b>suelo</b>; ni porcentaje constante ni dígitos.</li>
+   </ul>
+   <h3 style="margin-top:6px"><svg><use href="#i-euro"/></svg>Coste de financiación</h3>
+   <ul>
+    <li>= <b>coste del capital</b>: retribución de los recursos usados.</li>
+    <li>Con dinero propio también hay coste: el de <b>oportunidad</b>.</li>
+    <li>Se calcula como <b>tasa media ponderada</b>. El del circulante es <b>inversamente proporcional</b> a sus rotaciones.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="card k3">
+  <h3><svg><use href="#i-hall"/></svg>Observatorio de costes y cómo bajar costes</h3>
+  <div class="g2">
+   <ul>
+    <li>El Ministerio debe tener observatorio de <b>mercancías y viajeros</b> (RD 1211/1990 art. 29); finalidad <b>solo informativa</b>.</li>
+    <li>Mercancías: <b>costes medios nacionales</b>, actualizado cada <b>trimestre</b>.</li>
+    <li><b>ACOTRAM</b>: aplicación <b>gratuita</b> del Ministerio para calcular costes de vehículos de mercancías.</li>
+   </ul>
+   <ul>
+    <li>Los <b>viajes en vacío</b> suben los costes; los <b>acuerdos de larga duración</b> reducen vacíos y plazos de cobro.</li>
+    <li><b>Centrales de compra</b>: compran por las empresas socias. <b>Entidades de comercialización</b>: captan servicios.</li>
+    <li>Neumáticos: <b>recauchutado y reesculturado</b>. Buena conducción: menos combustible y mantenimiento.</li>
+   </ul>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 1E08 ORGANIZACIÓN ============ -->
+<div class="page">
+ <div class="sec s4"><span class="badge">1E08</span><div><h2>Organización y planificación de la empresa</h2><p>Departamentación · Lineal, funcional, staff, comité · Organigramas · Estratégica / táctica · Políticas, procedimientos, reglas</p></div></div>
+
+ <div class="g2 mb">
+  <div class="card k4">
+   <h3><svg><use href="#i-org"/></svg>Departamentos</h3>
+   <ul>
+    <li>Organizar: dar a cada uno un <b>cometido y un tiempo</b>; más necesario cuanto <b>más compleja</b> es la actividad.</li>
+    <li>Estructura <b>flexible y adaptable</b>; los departamentos no tienen que ser iguales ni fijos.</li>
+    <li><b>Departamentación</b>: agrupar <b>puestos homogéneos</b>; sirve para <b>coordinar</b>.</li>
+    <li>Tipos: <b>por funciones</b>, <b>geográfica</b> (zonas norte / centro / sur) y <b>combinada</b>.</li>
+    <li>Comercial = <b>marketing y ventas</b>. Seleccionar trabajadores = <b>personal</b>.</li>
+   </ul>
+  </div>
+  <div class="card k4">
+   <h3><svg><use href="#i-person"/></svg>Puestos y personal</h3>
+   <ul>
+    <li>Puesto: <b>tareas, deberes y responsabilidades</b>.</li>
+    <li><b>Descripción</b> del puesto: tareas, deberes y responsabilidades. <b>Especificaciones</b>: <b>aptitudes, conocimientos y destrezas</b>.</li>
+    <li>Planificación de personal: <b>estimar necesidades futuras</b>.</li>
+    <li>Objetivos <b>económicos</b> (beneficio, rentabilidad, crecer) y <b>sociales</b> (empleo, <b>medio ambiente</b>, seguridad).</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="card k4">
+  <h3><svg><use href="#i-org"/></svg>Las 4 estructuras</h3>
+  <div class="g4">
+   <div class="tile t4"><span class="big" style="font-size:12pt">Lineal</span><span class="lbl">jerárquica: <b>autoridad directa</b>, <b>unidad de mando</b>; deciden pocos. Defecto: <b>concentra el poder</b></span></div>
+   <div class="tile t4"><span class="big" style="font-size:12pt">Funcional</span><span class="lbl">cada actividad en manos de un <b>especialista</b>: más eficacia</span></div>
+   <div class="tile t4"><span class="big" style="font-size:12pt">Matricial</span><span class="lbl">mezcla <b>funciones y proyectos</b></span></div>
+   <div class="tile t4"><span class="big" style="font-size:12pt">Comité</span><span class="lbl">decisiones <b>colegiadas</b>, por <b>consenso</b>; autoridad compartida</span></div>
+  </div>
+  <p style="margin:5px 0 0"><b>Mixta «línea y staff»</b>: lo mejor de lineal y funcional. <b>Staff</b> = asesores <b>sin autoridad directa</b> (personal y especializado).</p>
+  <div class="g2" style="margin-top:5px">
+   <div><b>Organigrama</b>: dibujo de la estructura. <b>Analítico</b>: con detalle toda la estructura.</div>
+   <div><b>Vertical</b>: jefe <b>arriba</b>. <b>Horizontal</b>: jefe a la <b>izquierda</b>. Líneas verticales = <b>distinto nivel</b>; horizontales = <b>mismo nivel</b>.</div>
+  </div>
+ </div>
+
+ <div class="g2 mb">
+  <div class="card k4">
+   <h3><svg><use href="#i-cal"/></svg>Planificación</h3>
+   <ul>
+    <li>Fijar <b>objetivos</b> y trazar <b>planes</b>; empieza <b>después de crear la estrategia</b>.</li>
+    <li>Estratégica: <b>formulación, puesta en práctica y control</b>; etapas: <b>objetivos, estrategias y recursos</b>.</li>
+    <li><b>Estratégica = largo plazo</b>; <b>táctica u operativa = corto</b>, <span class="n n4">≤ 1 año</span>. Difieren en <b>plazo y objetivos</b>.</li>
+    <li>Planes <b>permanentes</b> (métodos, políticas, procedimientos, reglas: para lo <b>rutinario</b>) y de <b>uso único</b> (no se repiten: el <b>presupuesto</b>).</li>
+   </ul>
+  </div>
+  <div class="card k4">
+   <h3><svg><use href="#i-doc"/></svg>Elementos de un plan</h3>
+   <ul>
+    <li><b>Objetivo</b>: el resultado esperado.</li>
+    <li><b>Política</b>: línea que <b>orienta</b> (alta calidad y precio alto).</li>
+    <li><b>Procedimiento</b>: <b>pasos concretos</b> (cómo se contrata); más limitativo.</li>
+    <li><b>Regla</b>: norma que <b>restringe</b> la conducta.</li>
+    <li><b>Programa</b>: acciones <b>ordenadas</b> hacia un objetivo. <b>Proyecto</b>: <b>subdivisión</b> de un programa.</li>
+   </ul>
+   <p class="mini" style="margin:3px 0 0">Estrategia corporativa: <b>ventaja competitiva</b> eligiendo la combinación de negocios. <b>Sinergia</b>: juntos dan <b>más que la suma</b>. Ventaja competitiva: lo mismo <b>más barato</b>.</p>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 1E09 MARKETING ============ -->
+<div class="page">
+ <div class="sec s4"><span class="badge">1E09</span><div><h2>Marketing, estudio de mercado y publicidad</h2><p>Mercado potencial · Datos primarios / secundarios · Segmentación · 4 P · Plan de marketing · DAFO · AIDA</p></div></div>
+
+ <div class="g2 mb">
+  <div class="card k4">
+   <h3><svg><use href="#i-globe"/></svg>Mercado e investigación</h3>
+   <ul>
+    <li>El transporte es un <b>servicio</b> (LOTT art. 22).</li>
+    <li>Mercado: <b>compradores y vendedores</b>. Potencial: los actuales <b>+ los que pueden serlo pronto</b>.</li>
+    <li>Mercado de una agencia: quienes piden <b>mediación</b>.</li>
+    <li>Datos <b>primarios</b>: obtenidos <b>por primera vez</b> para el estudio. <b>Secundarios</b>: hechos <b>para otro fin</b>; sus fuentes pueden ser <b>públicas o privadas</b>.</li>
+   </ul>
+  </div>
+  <div class="card k4">
+   <h3><svg><use href="#i-person"/></svg>Segmentación</h3>
+   <ul>
+    <li>Dividir el mercado en <b>grupos homogéneos</b>.</li>
+    <li>Criterios <b>generales</b> (edad, ingresos, residencia) y <b>específicos</b> (<b>frecuencia de compra</b>, tipo de usuario).</li>
+   </ul>
+   <div class="g3" style="margin-top:4px">
+    <div class="tile t4"><span class="big" style="font-size:10.5pt">Indiferenciada</span><span class="lbl">necesidades <b>comunes</b></span></div>
+    <div class="tile t4"><span class="big" style="font-size:10.5pt">Diferenciada</span><span class="lbl">un producto <b>por sector</b></span></div>
+    <div class="tile t4"><span class="big" style="font-size:10.5pt">Concentrada</span><span class="lbl"><b>pocos</b> sectores rentables</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="card k4">
+  <h3><svg><use href="#i-mega"/></svg>Marketing mix y plan de marketing</h3>
+  <div class="g4" style="margin-bottom:5px">
+   <div class="tile t4"><span class="big" style="font-size:12pt">Producto</span></div>
+   <div class="tile t4"><span class="big" style="font-size:12pt">Precio</span></div>
+   <div class="tile t4"><span class="big" style="font-size:12pt">Distribución</span></div>
+   <div class="tile t4"><span class="big" style="font-size:12pt">Comunicación</span></div>
+  </div>
+  <div class="g2">
+   <ul>
+    <li>Marketing: satisfacer al cliente <b>con beneficio</b>, de forma <b>planificada y sistemática</b>.</li>
+    <li>Plan de marketing: documento <b>escrito</b>, a <b>corto o medio plazo</b>; corto = <b>un año natural</b>. Objetivo principal: <b>vender más</b>.</li>
+    <li>Contiene <b>objetivos + estrategias y acciones + presupuesto</b> (no la compra de vehículos).</li>
+    <li>Objetivos: <b>realistas, medibles, consensuados, coherentes y flexibles</b>.</li>
+   </ul>
+   <ul>
+    <li>Primer paso: <b>analizar la situación</b> (histórico, <b>causal</b>, interno y externo). El interno es <b>obligatorio</b>.</li>
+    <li>Objetivos = <b>a dónde</b>. Estrategias = <b>qué haremos</b>.</li>
+    <li>Controles: de <b>eficiencia, rentabilidad y estratégico</b>.</li>
+    <li>Análisis de la competencia: frente a <b>todas</b> las empresas del mercado.</li>
+   </ul>
+  </div>
+  <svg viewBox="0 0 700 64" class="diag svgtxt" style="margin-top:4px">
+   <rect x="4" y="4" width="170" height="56" rx="9" fill="#0f9d58"/><text x="89" y="27" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">D · F</text><text x="89" y="47" text-anchor="middle" font-size="11" fill="#fff">Debilidades · Fortalezas</text>
+   <rect x="180" y="4" width="160" height="56" rx="9" fill="#e5f7ee"/><text x="260" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="#0f9d58">= INTERNOS</text>
+   <rect x="360" y="4" width="170" height="56" rx="9" fill="#1c2333"/><text x="445" y="27" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">A · O</text><text x="445" y="47" text-anchor="middle" font-size="11" fill="#fff">Amenazas · Oportunidades</text>
+   <rect x="536" y="4" width="160" height="56" rx="9" fill="#e5f7ee"/><text x="616" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="#1c2333">= EXTERNOS</text>
+  </svg>
+ </div>
+
+ <div class="g2 mb">
+  <div class="card k4">
+   <h3><svg><use href="#i-chart"/></svg>Estrategias</h3>
+   <ul>
+    <li>Penetración = expansión <b>horizontal</b>. Vertical: <b>varias etapas</b> bajo una dirección.</li>
+    <li>Expansión de cuota: <b>desarrollo del mercado, del producto y diversificación</b>.</li>
+    <li><b>Posicionamiento</b>: lugar en la <b>mente del cliente</b>. En la madurez: <b>reposicionar</b>.</li>
+    <li>Retirada: <b>reducir riesgos, recoger los últimos beneficios y liquidar</b>.</li>
+   </ul>
+  </div>
+  <div class="card k4">
+   <h3><svg><use href="#i-mega"/></svg>Publicidad y promoción</h3>
+   <ul>
+    <li>Publicidad: comunicación <b>pagada</b>. Genérica: <b>sin marca</b>; específica: la <b>propia</b>.</li>
+    <li><b>Directa</b>: a personas concretas (mailing, buzoneo). <b>Selectiva</b>: a personas <b>seleccionadas</b>. <b>Exterior</b>: en la calle.</li>
+    <li>De <b>lanzamiento</b> o de <b>mantenimiento</b>. Blanda / dura: el <b>peso de la compra</b> en el mensaje.</li>
+    <li><b>AIDA</b>: <b>Atención, Interés, Deseo, Acción</b>.</li>
+    <li>Promoción: <b>corta duración</b>, con incentivo, a consumidores, intermediarios y vendedores.</li>
+   </ul>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 1E11 TIC ============ -->
+<div class="page">
+ <div class="sec s4"><span class="badge">1E11</span><div><h2>Internet, TIC y sistemas de información</h2><p>Componentes del SI · Entrada, proceso, salida, almacenamiento · SCM, CRM, inteligencia empresarial, GPS · SIT (RD 662/2012)</p></div></div>
+
+ <div class="g2 mb">
+  <div class="card k4">
+   <h3><svg><use href="#i-web"/></svg>Internet y TIC</h3>
+   <ul>
+    <li>Internet: <b>red global de ordenadores interconectados</b>.</li>
+    <li>Aumenta la <b>productividad</b>, da <b>más opciones de inversión y financiación</b> y en carretera una <b>conducción más segura</b>.</li>
+    <li>Banca electrónica, trámites con <b>Hacienda y Seguridad Social</b> desde la oficina.</li>
+    <li>Contratar transporte por medios telemáticos: <b>sí, como regla general</b>.</li>
+    <li>Las TIC crean <b>globalización, economía del conocimiento e Internet</b> → <b>obligan a cambiar la gestión</b>.</li>
+    <li>Conocimiento y comunicación <b>sí</b> son factores de producción.</li>
+   </ul>
+  </div>
+  <div class="card k4">
+   <h3><svg><use href="#i-box"/></svg>Sistema de información (SI)</h3>
+   <ul>
+    <li>Recursos y medios para <b>transformar información</b>; el informático toma datos <b>de la fuente</b> y envía el resultado <b>al destino</b>.</li>
+    <li>Datos = <b>materia prima</b>; solos, <b>rara vez</b> son útiles.</li>
+    <li>Componentes: <b>datos, hardware, software, telecomunicaciones, personas y procedimientos</b>.</li>
+    <li><b>Abierto</b>: se comunica con otros. <b>Cerrado</b>: independiente (no son los más importantes).</li>
+   </ul>
+   <div class="flow" style="margin-top:5px">
+    <div class="st" style="background:var(--c4s)"><b>Entrada</b></div><div class="ar">›</div>
+    <div class="st" style="background:var(--c4s)"><b>Procesado</b></div><div class="ar">›</div>
+    <div class="st" style="background:var(--c4s)"><b>Salida</b></div><div class="ar">›</div>
+    <div class="st" style="background:var(--c4s)"><b>Almacén</b></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="card k4">
+  <h3><svg><use href="#i-web"/></svg>Tipos de sistemas de información</h3>
+  <table>
+   <thead><tr><th style="background:var(--c4);border-radius:8px 0 0 0;width:26%">Sistema</th><th style="background:var(--c4);border-radius:0 8px 0 0">Para qué sirve</th></tr></thead>
+   <tbody>
+    <tr><td>Procesamiento de transacciones</td><td>Recoge los datos de los <b>puntos de contacto con el exterior</b>: la <b>venta de billetes por Internet</b>.</td></tr>
+    <tr><td>Cadena de suministro (SCM)</td><td>Incluye la <b>gestión de flotas</b> (optimizar el parque móvil); clave para <b>reducir costes</b>.</td></tr>
+    <tr><td>Relación con clientes (CRM)</td><td>Conocer <b>deseos y necesidades del cliente</b>. Su objetivo <b>no</b> es tener más empleados atendiendo.</td></tr>
+    <tr><td>Inteligencia empresarial</td><td><b>Modelos estadísticos</b>; sacar <b>relaciones y tendencias</b> para competir mejor.</td></tr>
+    <tr><td>Información geográfica</td><td><b>Planificación de rutas</b> y control por <b>GPS</b> (localizar el vehículo en ruta).</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="card k4">
+  <h3><svg><use href="#i-globe"/></svg>Sistemas Inteligentes de Transporte (SIT · RD 662/2012)</h3>
+  <div class="g2">
+   <ul>
+    <li>Servicios de <b>transporte y gestión del tráfico</b> para <b>usar mejor las redes</b>.</li>
+    <li>Usan datos de <b>desplazamientos, red viaria y tráfico</b>.</li>
+    <li><b>Dispositivo nómada</b>: aparato <b>portátil</b> que va en el vehículo.</li>
+    <li>Registro de SIT: lo lleva la <b>Jefatura Central de Tráfico</b>.</li>
+   </ul>
+   <div>
+    <b>Acciones prioritarias</b>
+    <div class="g3" style="margin-top:3px">
+     <div class="tile t4"><span class="big" style="font-size:10pt">Tráfico en tiempo real</span></div>
+     <div class="tile t4"><span class="big" style="font-size:10pt">eCall armonizado</span></div>
+     <div class="tile t4"><span class="big" style="font-size:10pt">Aparcamiento seguro camiones</span></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 1E10 SEGURO (1) ============ -->
+<div class="page">
+ <div class="sec s5"><span class="badge">1E10</span><div><h2>Contrato de seguro (Ley 50/1980)</h2><p>Tomador, asegurado, beneficiario · Póliza · Primas · 7 días · 5 días · 40 días · 3 meses · 2 y 5 años</p></div></div>
+
+ <div class="card k5">
+  <h3><svg><use href="#i-shield"/></svg>Quién es quién</h3>
+  <svg viewBox="0 0 700 96" class="diag svgtxt">
+   <rect x="4" y="6" width="164" height="84" rx="10" fill="#0b7285"/><text x="86" y="28" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">ASEGURADOR</text><text x="86" y="47" text-anchor="middle" font-size="10.5" fill="#fff">asume el riesgo, cobra</text><text x="86" y="62" text-anchor="middle" font-size="10.5" fill="#fff">la prima, paga y</text><text x="86" y="77" text-anchor="middle" font-size="10.5" fill="#fff">expide la póliza</text>
+   <rect x="180" y="6" width="164" height="84" rx="10" fill="#e3f4f7" stroke="#0b7285" stroke-width="2"/><text x="262" y="28" text-anchor="middle" font-size="13" font-weight="900" fill="#0b7285">TOMADOR</text><text x="262" y="47" text-anchor="middle" font-size="10.5">firma el contrato</text><text x="262" y="62" text-anchor="middle" font-size="10.5" font-weight="800">y PAGA LA PRIMA</text><text x="262" y="77" text-anchor="middle" font-size="10.5">(puede no ser el asegurado)</text>
+   <rect x="356" y="6" width="164" height="84" rx="10" fill="#e3f4f7" stroke="#0b7285" stroke-width="2"/><text x="438" y="28" text-anchor="middle" font-size="13" font-weight="900" fill="#0b7285">ASEGURADO</text><text x="438" y="47" text-anchor="middle" font-size="10.5">titular del interés</text><text x="438" y="62" text-anchor="middle" font-size="10.5">expuesto al riesgo</text>
+   <rect x="532" y="6" width="164" height="84" rx="10" fill="#e3f4f7" stroke="#0b7285" stroke-width="2"/><text x="614" y="28" text-anchor="middle" font-size="13" font-weight="900" fill="#0b7285">BENEFICIARIO</text><text x="614" y="47" text-anchor="middle" font-size="10.5">cobra la indemnización</text><text x="614" y="62" text-anchor="middle" font-size="10.5">sin obligaciones</text>
+  </svg>
+  <div class="g2" style="margin-top:3px">
+   <ul>
+    <li>Contrato <b>mercantil, bilateral y formal</b>: <b>siempre por escrito</b> (también los cambios). Intervienen <b>asegurador y tomador</b>.</li>
+    <li><b>Nulo</b> si el siniestro <b>ya había ocurrido</b>.</li>
+    <li>Seguros de <b>daños</b> y de <b>personas</b>. <b>Principio indemnizatorio</b>: el asegurado <b>no puede enriquecerse</b>.</li>
+    <li>Guerra: <b>no cubierta</b>, salvo pacto.</li>
+   </ul>
+   <ul>
+    <li><b>Prima</b>: lo que paga el <b>tomador</b>. <b>Suma asegurada</b>: <b>límite máximo</b> de la indemnización.</li>
+    <li><b>Infraseguro</b> (suma &lt; valor): se paga <b>en proporción</b>.</li>
+    <li>Sobreseguro notable: <b>cualquiera</b> de las partes pide reducir suma y prima.</li>
+    <li>Tomador por cuenta ajena en daños: <b>ningún derecho</b>.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="g2 mb">
+  <div class="card k5">
+   <h3><svg><use href="#i-doc"/></svg>Documentos</h3>
+   <ul>
+    <li><b>Solicitud</b>: pedir cobertura; efectos retroactivos si <b>ambos</b> lo acuerdan.</li>
+    <li><b>Proposición</b>: oferta del asegurador; le vincula <b>solo a él</b> <span class="n n5">15 días</span>.</li>
+    <li><b>Póliza</b>: el contrato. Si no coincide con lo pactado: reclamar en <span class="n n5">1 mes</span>; si no, <b>vale la póliza</b>. Nominativa, a la orden o al portador.</li>
+    <li><b>Flotante</b>: cubre riesgos que van surgiendo, por <b>tiempo determinado</b>.</li>
+    <li><b>Certificado</b>: prueba la <b>vigencia</b>. En el SOA: el <b>recibo de la prima en curso</b>.</li>
+   </ul>
+  </div>
+  <div class="card k5">
+   <h3><svg><use href="#i-cal"/></svg>Duración, riesgo y primas</h3>
+   <ul>
+    <li>Duración máxima <span class="n n5">10 años</span> (no vida); prórrogas de <span class="n n5">1 año</span>.</li>
+    <li>Prescripción: <span class="n n5">2 años</span> daños · <span class="n n5">5 años</span> personas.</li>
+    <li>Agravación del riesgo: <b>comunicarla</b>. Disminución: baja la prima <b>siguiente</b>; si no, puede <b>resolver</b>.</li>
+    <li>Declaración inexacta: prestación <b>reducida en proporción</b>; con <b>dolo o culpa grave</b>, <b>liberado</b>.</li>
+    <li>1.ª prima: exigible <b>al firmar</b>; si no se paga y hay siniestro, asegurador <b>liberado</b>.</li>
+    <li>Siguientes: cobertura suspendida a <span class="n n5">1 mes</span>; contrato extinguido a <span class="n n5">6 meses</span> si no se reclama.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="card k5">
+  <h3><svg><use href="#i-hour"/></svg>Cuando hay siniestro: la línea de plazos</h3>
+  <div class="flow">
+   <div class="st" style="background:var(--c5s)"><b style="color:var(--c5);font-size:13pt">7 días</b>comunicar el siniestro (salvo plazo mayor)</div><div class="ar">›</div>
+   <div class="st" style="background:var(--c5s)"><b style="color:var(--c5);font-size:13pt">5 días</b>relación de objetos y estimación de daños</div><div class="ar">›</div>
+   <div class="st" style="background:var(--c5s)"><b style="color:var(--c5);font-size:13pt">40 días</b>el asegurador paga el mínimo conocido</div><div class="ar">›</div>
+   <div class="st" style="background:var(--c5s)"><b style="color:var(--c5);font-size:13pt">3 meses</b>sin pagar: interés legal <b>+ 50 %</b></div>
+  </div>
+  <ul style="margin-top:5px">
+   <li>No comunicar: el asegurador puede reclamar <b>daños y perjuicios</b>. No aminorar el daño para <b>engañar</b>: asegurador <b>liberado</b>.</li>
+   <li>Reparar o reponer en vez de pagar: solo si el <b>asegurado consiente</b>.</li>
+   <li><b>Subrogación</b>: el asegurador reclama <b>en lugar del asegurado</b> al tercero culpable.</li>
+  </ul>
+ </div>
+</div>
+
+<!-- ============ 1E10 SEGURO (2) ============ -->
+<div class="page">
+ <div class="sec s5"><span class="badge">1E10</span><div><h2>Responsabilidad civil, seguro obligatorio y seguro de mercancías</h2><p>SOA 70 M€ personas · 15 M€ bienes · Consorcio · Seguro de transporte terrestre · 6 meses · 2 años</p></div></div>
+
+ <div class="g2 mb">
+  <div class="card k5">
+   <h3><svg><use href="#i-person"/></svg>Responsabilidad civil</h3>
+   <ul>
+    <li>Seguro <b>de daños</b>: cubre lo que el asegurado debe <b>indemnizar a un tercero</b>.</li>
+    <li>Se puede limitar a reclamaciones hasta <span class="n n5">1 año</span> tras acabar el contrato.</li>
+    <li>La <b>defensa</b> frente al perjudicado la lleva el <b>asegurador</b>.</li>
+    <li>Acción directa contra el asegurador: el <b>perjudicado y sus herederos</b>.</li>
+    <li>El asegurador repite contra el asegurado si hubo <b>dolo</b>.</li>
+    <li>Responde el <b>conductor</b>, y el <b>propietario</b> si el conductor es su empleado o su hijo. Culpa <b>exclusiva de la víctima</b>: conductor <b>exento</b>.</li>
+    <li>Lesiones del conductor profesional culpable: <b>seguro de accidente de trabajo</b>.</li>
+   </ul>
+  </div>
+  <div class="card k5">
+   <h3><svg><use href="#i-hall"/></svg>Consorcio de Compensación de Seguros</h3>
+   <ul>
+    <li>Paga los daños de vehículos <b>sin seguro</b> y los <b>personales</b> de vehículo <b>desconocido</b>.</li>
+    <li><b>Asegura</b> al propietario que las compañías <b>rechazan</b>.</li>
+    <li>Riesgos <b>extraordinarios</b>: inundaciones.</li>
+    <li>Vehículos del <b>Estado</b>: los cubre <b>su compañía</b>, no el Consorcio.</li>
+   </ul>
+   <div class="tile t5" style="margin-top:5px"><span class="big">3.005 €</span><span class="lbl">multa máxima por circular <b>sin seguro</b> + posible <b>precinto</b></span></div>
+  </div>
+ </div>
+
+ <div class="card k5">
+  <h3><svg><use href="#i-truck"/></svg>Seguro obligatorio del vehículo (SOA)</h3>
+  <div class="g4" style="margin-bottom:5px">
+   <div class="tile t5"><span class="big">70 M€</span><span class="lbl">daños a <b>personas</b> por siniestro</span></div>
+   <div class="tile t5"><span class="big">15 M€</span><span class="lbl">daños en <b>bienes</b> por siniestro</span></div>
+   <div class="tile t5"><span class="big">15 días</span><span class="lbl">validez de la solicitud y de la propuesta</span></div>
+   <div class="tile t5"><span class="big">10 días</span><span class="lbl">para rechazar la solicitud (cobra esos días)</span></div>
+  </div>
+  <div class="g2">
+   <div>
+    <ul>
+     <li>Lo contrata el <b>propietario</b>. Obligados: los de <b>matrícula española</b>, estacionados <b>habitualmente en España</b> y los <b>remolques</b>.</li>
+     <li>Varios perjudicados que superan el límite: cada uno <b>en proporción</b>.</li>
+     <li>Sin saber quién tuvo la culpa: según <b>acuerdos</b> o la <b>potencia</b> de cada vehículo.</li>
+     <li>El voluntario cubre lo que <b>exceda del obligatorio</b>.</li>
+     <li>Fuera: <b>EEE</b> y países del <b>acuerdo entre oficinas nacionales</b>; fuera del EEE, indemnización <b>de ese Estado</b>.</li>
+    </ul>
+   </div>
+   <div>
+    <div class="yes">Cubre: vías de uso común, <b>garaje</b> y vehículo <b>parado</b>.</div>
+    <div class="yes">Daños personales del <b>propietario</b> si <b>no conducía</b> y el vehículo <b>no era robado</b>.</div>
+    <div class="no">Los <b>bienes del propietario</b>.</div>
+    <div class="no">Vehículo <b>robado</b>: nada, ni personas ni bienes.</div>
+    <div class="no">Pruebas <b>deportivas</b>: seguro especial.</div>
+    <div class="trap" style="margin-top:4px">Conductor <b>drogado</b>: paga y repite contra el <b>conductor</b>. Conductor <b>sin permiso</b>: paga y repite contra el <b>tomador</b>.</div>
+   </div>
+  </div>
+ </div>
+
+ <div class="card k5">
+  <h3><svg><use href="#i-box"/></svg>Seguro de transporte terrestre (las mercancías)</h3>
+  <div class="g2">
+   <ul>
+    <li>Seguro <b>de daños</b> y <b>voluntario</b>. Lo contratan el dueño del <b>vehículo</b>, el de la <b>mercancía</b> o la <b>agencia</b>.</li>
+    <li>Cubre <b>mercancía y vehículo</b>, en <b>cualquier</b> transporte terrestre, <b>por viaje o por tiempo</b>.</li>
+    <li>Empieza al <b>entregar la mercancía al transportista</b>; cubre <b>depósito transitorio, inmovilización y cambio de vehículo</b>.</li>
+    <li>Multimodal sin saber dónde fue: reglas terrestres si la carretera es la <b>parte más importante</b>.</li>
+   </ul>
+   <ul>
+    <li>Daños que aparecen después: cubiertos si salen en los <span class="n n5">6 meses</span> siguientes.</li>
+    <li>Cambio de ruta o medio: solo pierde la indemnización si es <b>culpa del asegurado y no lo comunicó</b>.</li>
+    <li>Pérdida total, mercancía <b>para vender</b>: <b>valor en destino</b>.</li>
+    <li>No destinada a venta: <b>valor en origen + seguro + gastos</b> hasta el transportista.</li>
+    <li>Prescribe a los <span class="n n5">2 años</span>.</li>
+   </ul>
+  </div>
+ </div>
+</div>
+
+<!-- ============ 1E12 FACTURAS E INCOTERMS ============ -->
+<div class="page">
+ <div class="sec s5"><span class="badge">1E12</span><div><h2>Facturación (RD 1619/2012) e Incoterms 2020</h2><p>Completa / simplificada 400 € · 3.000 € · Antes del día 16 · Conservar 4 años · De EXW a DDP</p></div></div>
+
+ <div class="g2 mb">
+  <div class="card k5">
+   <h3><svg><use href="#i-doc"/></svg>Factura completa</h3>
+   <ul>
+    <li>Acredita <b>entregas de bienes y prestaciones de servicios</b>. <b>Proforma</b> = <b>oferta comercial</b>.</li>
+    <li>Obligatoria si el cliente es <b>empresario o persona jurídica</b>, o la pide por un <b>derecho tributario</b>; también intracomunitarias.</li>
+    <li>Contenido: <b>número correlativo</b> (y serie), <b>fecha de expedición</b>, nombre y <b>domicilio de los dos siempre</b>, <b>NIF del expedidor siempre</b> (del cliente solo en ciertos casos), descripción, <b>tipo y cuota de IVA separados</b>.</li>
+    <li>Series distintas: varios <b>establecimientos</b> u operaciones de <b>distinta naturaleza</b>.</li>
+    <li>Moneda: <b>cualquiera</b>, pero la cuota en <b>euros</b>. Exenta: <b>indicar la exención</b>.</li>
+   </ul>
+  </div>
+  <div class="card k5">
+   <h3><svg><use href="#i-euro"/></svg>Factura simplificada</h3>
+   <div class="g2">
+    <div class="tile t5"><span class="big">400 €</span><span class="lbl">límite general, IVA incluido (transporte de mercancías)</span></div>
+    <div class="tile t5"><span class="big">3.000 €</span><span class="lbl"><b>viajeros</b>, <b>peajes</b>, venta ambulante</span></div>
+   </div>
+   <ul style="margin-top:4px">
+    <li>Contenido: <b>número</b>, descripción y <b>contraprestación total</b>. Datos del cliente: no hasta 400 € (salvo que los pida).</li>
+    <li><b>No</b> vale para entregas de bienes a <b>otro país UE</b>.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="card k5">
+  <h3><svg><use href="#i-cal"/></svg>Expedir, corregir y guardar</h3>
+  <div class="g3">
+   <ul>
+    <li>Expedir y entregar: al hacer la operación; a empresarios, <b>antes del día 16 del mes siguiente</b>.</li>
+    <li><b>Recapitulativa</b>: operaciones del <b>mismo mes natural</b> con un cliente.</li>
+   </ul>
+   <ul>
+    <li><b>Un solo original</b>. <b>Duplicado</b>: varios destinatarios o <b>pérdida</b> del original.</li>
+    <li>Error → <b>rectificativa</b>, en cuanto se sepa.</li>
+    <li>Por el destinatario: <b>acuerdo previo</b> y aceptar cada una. Electrónica: <b>consentimiento</b> del cliente.</li>
+   </ul>
+   <div class="tile t5"><span class="big">4 años</span><span class="lbl">conservar <b>copias de las emitidas</b> y <b>originales de las recibidas</b> (Ley 58/2003 art. 70)</span></div>
+  </div>
+ </div>
+
+ <div class="card k5">
+  <h3><svg><use href="#i-ship"/></svg>Incoterms 2020: de menos a más obligaciones del vendedor</h3>
+  <p class="mini" style="margin:0 0 4px">Cláusulas de la <b>compraventa internacional</b>: dicen el <b>lugar de entrega</b>, <b>quién paga</b> cada tramo y <b>quién hace la aduana</b>.</p>
+  <svg viewBox="0 0 700 34" class="diag svgtxt"><defs><linearGradient id="gi" x1="0" x2="1"><stop offset="0" stop-color="#e3f4f7"/><stop offset="1" stop-color="#0b7285"/></linearGradient></defs><rect x="2" y="4" width="696" height="26" rx="13" fill="url(#gi)"/><text x="14" y="22" font-size="11.5" font-weight="800" fill="#0b7285">EXW: casi todo el comprador</text><text x="686" y="22" text-anchor="end" font-size="11.5" font-weight="800" fill="#fff">DDP: todo el vendedor</text></svg>
+  <div class="ico" style="margin-top:4px">
+   <div class="inc" style="background:var(--c5s)"><b>EXW</b>entrega en <b>sus locales</b>; el comprador hace la exportación</div>
+   <div class="inc" style="background:var(--c5s)"><b>FCA</b>paga hasta el <b>punto convenido en origen</b></div>
+   <div class="inc" style="background:var(--c5s)"><b>FAS</b>en el muelle, <b>al costado del buque</b></div>
+   <div class="inc" style="background:var(--c5s)"><b>FOB</b>hasta <b>a bordo</b>: porte al puerto, licencias y carga</div>
+   <div class="inc" style="background:#c9e9ef"><b>CFR</b>a bordo con <b>flete pagado</b>; el seguro, el comprador</div>
+   <div class="inc" style="background:#c9e9ef"><b>CIF</b>CFR + <b>seguro</b> con cobertura <b>mínima</b></div>
+   <div class="inc" style="background:#c9e9ef"><b>CPT</b>paga el <b>flete hasta destino</b></div>
+   <div class="inc" style="background:#c9e9ef"><b>CIP</b>CPT + <b>seguro</b> con cobertura <b>máxima</b></div>
+   <div class="inc" style="background:#9fd3de"><b>DAP</b><b>a disposición</b> en destino, sin descargar</div>
+   <div class="inc" style="background:#9fd3de"><b>DPU</b>entregada <b>descargada</b> en destino</div>
+   <div class="inc" style="background:var(--c5);color:#fff;grid-column:span 2"><b>DDP</b>el vendedor asume el <b>máximo</b>: transporte, seguro y aduana de importación</div>
+  </div>
+  <div class="tip">C<b>I</b>F y C<b>I</b>P llevan la <b>I</b> de <b>I</b>nsurance (seguro): CIF mínimo (barco), CIP máximo.</div>
+ </div>
+</div>
+
+<!-- ============ 1E13 OPERADORES ============ -->
+<div class="page">
+ <div class="sec s5"><span class="badge">1E13</span><div><h2>Operadores de transporte y actividades auxiliares</h2><p>Una sola autorización de OT · Agencia, transitario, almacenista-distribuidor, operador logístico · Requisitos · Precios libres</p></div></div>
+
+ <div class="card k5">
+  <h3><svg><use href="#i-hand"/></svg>El operador de transporte (OT) en medio</h3>
+  <svg viewBox="0 0 700 92" class="diag svgtxt">
+   <defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b7285"/></marker></defs>
+   <rect x="4" y="12" width="180" height="62" rx="10" fill="#e3f4f7"/><text x="94" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="#0b7285">CARGADOR</text><text x="94" y="58" text-anchor="middle" font-size="10.5">el OT es su TRANSPORTISTA</text>
+   <rect x="260" y="6" width="180" height="74" rx="10" fill="#0b7285"/><use href="#i-hand" x="324" y="10" width="52" height="34" style="color:#fff"/><text x="350" y="58" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">OPERADOR (OT)</text><text x="350" y="73" text-anchor="middle" font-size="10" fill="#fff">contrata en nombre propio</text>
+   <rect x="516" y="12" width="180" height="62" rx="10" fill="#e3f4f7"/><text x="606" y="38" text-anchor="middle" font-size="13" font-weight="900" fill="#0b7285">TRANSPORTISTA</text><text x="606" y="58" text-anchor="middle" font-size="10.5">el OT es su CARGADOR</text>
+   <path d="M186 43h70" stroke="#0b7285" stroke-width="3" marker-end="url(#a5)"/><path d="M442 43h70" stroke="#0b7285" stroke-width="3" marker-end="url(#a5)"/>
+  </svg>
+  <div class="g2" style="margin-top:3px">
+   <ul>
+    <li>Solo los <b>OT</b> pueden mediar entre cargador y transportista (LOTT).</li>
+    <li>Autorización de OT <b>siempre</b>, también en ámbito local de <span class="n n5">≤ 50 km</span>.</li>
+    <li>Las antiguas (agencia, transitario, almacenista…) se <b>refundieron en una sola</b>, con <b>una modalidad</b>.</li>
+    <li>Habilita para <b>agencia, almacenista-distribuidor y transitario</b>; también la piden <b>portales de cargas</b> y operadores logísticos.</li>
+   </ul>
+   <ul>
+    <li>Sin autorización de OT pueden intermediar: el <b>transportista que usa la colaboración de otros</b> y las <b>cooperativas</b> con sus socios.</li>
+    <li>Se otorgan <b>sin límite de número</b>, por el órgano del <b>lugar de domiciliación</b>.</li>
+    <li>Solo contrata con transportistas <b>autorizados</b>; si no: <b>infracción muy grave</b>.</li>
+    <li>Todos los modos si hay <b>una parte por carretera</b>; puede ser <b>remitente y consignatario</b>.</li>
+    <li>Le pueden reclamar <b>cargador y porteador</b>; responde ante el cargador de que el vehículo sea <b>adecuado</b>.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="card k5">
+  <h3><svg><use href="#i-person"/></svg>Requisitos del titular</h3>
+  <div class="g2">
+   <ul>
+    <li>Persona <b>física o jurídica</b> con <b>honorabilidad, capacidad financiera, competencia profesional y establecimiento</b>.</li>
+    <li>Nacionalidad <b>española o UE</b> (se acredita con el <b>NIF</b>); si no, autorizaciones de <b>extranjería</b>.</li>
+    <li>Competencia: título de <b>mercancías</b> y un <b>gestor de transporte</b> persona física.</li>
+    <li>Honorabilidad: solo los datos del <b>Registro de Empresas y Actividades de Transporte</b> y del <b>registro europeo</b>; se pierde <span class="n n5">365 días</span> por infracciones múltiples.</li>
+   </ul>
+   <ul>
+    <li>Capacidad financiera del autónomo: solo el <b>Registro Mercantil</b> o el <b>Registro Público Concursal</b>.</li>
+    <li>Local <b>distinto del domicilio privado</b>, con <b>título de disposición</b> y <b>licencia de apertura</b>.</li>
+    <li>Domiciliación: el <b>domicilio fiscal</b>; otro lugar solo si el OT no es la actividad principal y la explotación está <b>allí</b>.</li>
+    <li>Locales auxiliares en la <b>misma provincia</b>: <b>sí, sin límite</b>.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="g3 mb">
+  <div class="card k5">
+   <h3><svg><use href="#i-globe"/></svg>Transitario</h3>
+   <ul>
+    <li>Organiza transporte <b>internacional</b> y hace <b>aduanas</b>.</li>
+    <li><b>Consolidación y desconsolidación</b>; tránsito, reexpedición y transbordo.</li>
+    <li><b>No</b> contrata en nombre ajeno.</li>
+    <li>Multimodal: <b>cada modo con su norma</b>; protestas según el modo de la <b>entrega</b>.</li>
+   </ul>
+  </div>
+  <div class="card k5">
+   <h3><svg><use href="#i-ware"/></svg>Almacenista-distribuidor</h3>
+   <ul>
+    <li>Actividad <b>auxiliar y complementaria</b>.</li>
+    <li>Recibe en <b>depósito</b> mercancía <b>ajena</b> (contrato de depósito) y la distribuye.</li>
+    <li>Almacena, custodia, manipula, <b>ruptura de carga</b>, prepara pedidos.</li>
+    <li>Distribuye con vehículos propios o ajenos <b>autorizados</b>.</li>
+   </ul>
+  </div>
+  <div class="card k5">
+   <h3><svg><use href="#i-box"/></svg>Operador logístico</h3>
+   <ul>
+    <li>Organiza y controla <b>por cuenta ajena</b> aprovisionamiento, transporte, almacenaje o distribución.</li>
+    <li>Puede usar medios ajenos <b>en todo caso</b>.</li>
+    <li>Centro de transporte: si tiene <b>gestión unificada</b>.</li>
+    <li>Precios de auxiliares: <b>libres</b>.</li>
+   </ul>
+  </div>
+ </div>
+</div>
+
+<!-- ============ VS ============ -->
+<div class="page">
+ <div class="sec s0"><span class="badge">VS</span><div><h2>Las parejas que se confunden</h2><p>Dos conceptos que se parecen, una diferencia que decide la respuesta</p></div></div>
+ <table class="cmp">
+  <thead><tr>
+   <th style="background:var(--ink);border-radius:9px 0 0 0;width:24%">Pareja</th><th style="background:var(--ink);width:38%">Uno</th><th style="background:var(--ink);border-radius:0 9px 0 0">El otro</th>
+  </tr></thead>
+  <tbody>
+   <tr><td style="color:var(--c1)">Letra / cheque</td><td>Librado: <b>cualquiera</b>; a plazo o a la vista</td><td>Librado: <b>siempre un banco</b>; <b>siempre a la vista</b></td></tr>
+   <tr><td style="color:var(--c1)">Pago parcial / endoso parcial</td><td>Pago parcial: <b>hay que aceptarlo</b></td><td>Endoso parcial: <b>nulo</b>, nunca</td></tr>
+   <tr><td style="color:var(--c1)">Conformado / cruzado</td><td>Conformado: el banco <b>garantiza fondos</b></td><td>Cruzado: solo se cobra <b>ingresándolo en cuenta</b></td></tr>
+   <tr><td style="color:var(--c1)">Leasing / renting</td><td>Leasing: <b>opción de compra</b>; dueño el arrendador</td><td>Renting: <b>sin</b> opción de compra</td></tr>
+   <tr><td style="color:var(--c1)">Factoring con / sin recurso</td><td>Con recurso: el riesgo vuelve <b>a ti</b></td><td>Sin recurso: el riesgo lo asume <b>el factor</b></td></tr>
+   <tr><td style="color:var(--c1)">Fianza / hipoteca</td><td>Fianza: responde <b>una persona</b>; siempre <b>expresa</b></td><td>Hipoteca: responde <b>una cosa</b>; escritura + <b>Registro</b></td></tr>
+   <tr><td style="color:var(--c2)">Balance / PyG</td><td>Balance: bienes, derechos y deudas (una <b>foto</b>)</td><td>PyG: <b>solo ingresos y gastos</b> (la <b>película</b> del año)</td></tr>
+   <tr><td style="color:var(--c2)">Deudores / acreedores</td><td>Deudores: <b>Activo corriente</b></td><td>Acreedores y proveedores: <b>Pasivo</b></td></tr>
+   <tr><td style="color:var(--c2)">Rentabilidad financiera / económica</td><td>Financiera: beneficio / <b>Patrimonio neto</b></td><td>Económica: beneficio / <b>Activo</b></td></tr>
+   <tr><td style="color:var(--c2)">Suspensión / quiebra técnica</td><td>Suspensión: <b>Activo corriente &lt; Pasivo corriente</b></td><td>Quiebra: <b>Activo &lt; Pasivo exigible</b></td></tr>
+   <tr><td style="color:var(--c2)">VAN / TIR</td><td>VAN: una <b>cifra</b> (positivo = aceptable)</td><td>TIR: un <b>porcentaje</b></td></tr>
+   <tr><td style="color:var(--c2)">Presupuesto fijo / flexible</td><td>Fijo: <b>un</b> volumen de actividad</td><td>Flexible: <b>varios</b> volúmenes</td></tr>
+   <tr><td style="color:var(--c3)">Gasto / coste</td><td>Gasto: <b>adquirir</b></td><td>Coste: <b>consumir</b> (pago = salida de dinero)</td></tr>
+   <tr><td style="color:var(--c3)">Fijo / variable</td><td>Fijo: salario, seguro, amortización, ITV, intereses</td><td>Variable: gasóleo, neumáticos, peajes, dietas, reparaciones</td></tr>
+   <tr><td style="color:var(--c3)">Dígitos decreciente / creciente</td><td>Decreciente: dígito mayor al <b>primer</b> año</td><td>Creciente: dígito mayor al <b>último</b> año</td></tr>
+   <tr><td style="color:var(--c4)">Estratégica / táctica</td><td>Estratégica: <b>largo plazo</b></td><td>Táctica u operativa: <b>≤ 1 año</b></td></tr>
+   <tr><td style="color:var(--c4)">Organigrama vertical / horizontal</td><td>Vertical: jefe <b>arriba</b></td><td>Horizontal: jefe a la <b>izquierda</b></td></tr>
+   <tr><td style="color:var(--c4)">Datos primarios / secundarios</td><td>Primarios: <b>por primera vez</b> para el estudio</td><td>Secundarios: hechos <b>para otro fin</b></td></tr>
+   <tr><td style="color:var(--c4)">DAFO interno / externo</td><td>Internos: <b>Debilidades y Fortalezas</b></td><td>Externos: <b>Amenazas y Oportunidades</b></td></tr>
+   <tr><td style="color:var(--c5)">Tomador / beneficiario</td><td>Tomador: firma y <b>paga la prima</b></td><td>Beneficiario: <b>cobra</b>, sin obligaciones</td></tr>
+   <tr><td style="color:var(--c5)">Daños / personas</td><td>Daños: prescribe en <b>2 años</b></td><td>Personas: prescribe en <b>5 años</b></td></tr>
+   <tr><td style="color:var(--c5)">CIF / CIP</td><td>CIF: seguro <b>mínimo</b> (marítimo)</td><td>CIP: seguro <b>máximo</b> (cualquier modo)</td></tr>
+   <tr><td style="color:var(--c5)">Transitario / almacenista</td><td>Transitario: <b>internacional y aduanas</b></td><td>Almacenista: <b>depósito</b> de mercancía ajena y distribución</td></tr>
+  </tbody>
+ </table>
+</div>
+
+<!-- ============ NÚMEROS ============ -->
+<div class="page">
+ <div class="sec s0"><span class="badge">#</span><div><h2>Todos los números del Tema 5 en una hoja</h2><p>Repaso relámpago: tapa la explicación y di de qué es cada número</p></div></div>
+ <div class="g4 mb nums">
+  <div class="tile t1"><span class="big">12 meses</span><span class="lbl">presentar una letra a la vista</span></div>
+  <div class="tile t1"><span class="big">la menor</span><span class="lbl">dos cifras en números distintas</span></div>
+  <div class="tile t1"><span class="big">en letra</span><span class="lbl">número ≠ letra: vale la escrita</span></div>
+  <div class="tile t1"><span class="big">ilimitado</span><span class="lbl">número de endosos</span></div>
+  <div class="tile t1"><span class="big">2 de 3</span><span class="lbl">elementos de la autenticación reforzada</span></div>
+  <div class="tile t1"><span class="big">2 meses</span><span class="lbl">aviso de cambios del contrato de pago</span></div>
+  <div class="tile t1"><span class="big">2 años + curso</span><span class="lbl">intereses que cubre la hipoteca</span></div>
+  <div class="tile t1"><span class="big">5 anualidades</span><span class="lbl">tope de intereses hipotecarios</span></div>
+  <div class="tile t2"><span class="big">12 meses</span><span class="lbl">corto / largo plazo en el Balance</span></div>
+  <div class="tile t2"><span class="big">2 ejercicios</span><span class="lbl">seguidos para el modelo abreviado (SA)</span></div>
+  <div class="tile t2"><span class="big">≈ 2</span><span class="lbl">ratio de liquidez adecuado (1,99)</span></div>
+  <div class="tile t2"><span class="big">1</span><span class="lbl">ratio de tesorería adecuado</span></div>
+  <div class="tile t2"><span class="big">0,5</span><span class="lbl">ratio de endeudamiento aconsejado</span></div>
+  <div class="tile t2"><span class="big">&gt; 0</span><span class="lbl">fondo de maniobra conveniente</span></div>
+  <div class="tile t2"><span class="big">0 €</span><span class="lbl">beneficio en el umbral de rentabilidad</span></div>
+  <div class="tile t2"><span class="big">4 fases</span><span class="lbl">elaborar, aprobar, implantar, controlar</span></div>
+  <div class="tile t3"><span class="big">11 %</span><span class="lbl">mínimo del porcentaje constante</span></div>
+  <div class="tile t3"><span class="big">× 2</span><span class="lbl">coeficiente máximo para bienes usados</span></div>
+  <div class="tile t3"><span class="big">½ cuota</span><span class="lbl">camión que arranca el 1 de julio</span></div>
+  <div class="tile t3"><span class="big">Trimestral</span><span class="lbl">actualización del observatorio de costes</span></div>
+  <div class="tile t3"><span class="big">4 fases</span><span class="lbl">modelo orgánico de costes</span></div>
+  <div class="tile t3"><span class="big">art. 29</span><span class="lbl">RD 1211/1990: observatorio de costes</span></div>
+  <div class="tile t4"><span class="big">≤ 1 año</span><span class="lbl">planificación táctica u operativa</span></div>
+  <div class="tile t4"><span class="big">4 estructuras</span><span class="lbl">lineal, funcional, matricial, comité</span></div>
+  <div class="tile t4"><span class="big">4 P</span><span class="lbl">producto, precio, distribución, comunicación</span></div>
+  <div class="tile t4"><span class="big">1 año natural</span><span class="lbl">corto plazo del plan de marketing</span></div>
+  <div class="tile t4"><span class="big">AIDA</span><span class="lbl">atención, interés, deseo, acción</span></div>
+  <div class="tile t4"><span class="big">4 operaciones</span><span class="lbl">del SI: entrada, proceso, salida, almacén</span></div>
+  <div class="tile t4"><span class="big">LOTT 22</span><span class="lbl">el transporte es un servicio</span></div>
+  <div class="tile t4"><span class="big">RD 662/2012</span><span class="lbl">Sistemas Inteligentes de Transporte</span></div>
+  <div class="tile t5"><span class="big">7 días</span><span class="lbl">comunicar el siniestro</span></div>
+  <div class="tile t5"><span class="big">5 días</span><span class="lbl">relación de objetos y daños</span></div>
+  <div class="tile t5"><span class="big">40 días</span><span class="lbl">pagar el importe mínimo</span></div>
+  <div class="tile t5"><span class="big">3 meses</span><span class="lbl">sin pagar: interés legal + 50 %</span></div>
+  <div class="tile t5"><span class="big">15 días</span><span class="lbl">proposición · solicitud SOA · propuesta</span></div>
+  <div class="tile t5"><span class="big">1 mes</span><span class="lbl">reclamar la póliza · suspensión por impago</span></div>
+  <div class="tile t5"><span class="big">6 meses</span><span class="lbl">extinción por impago · daños tardíos</span></div>
+  <div class="tile t5"><span class="big">10 años</span><span class="lbl">duración máxima (prórroga de 1 año)</span></div>
+  <div class="tile t5"><span class="big">2 · 5 años</span><span class="lbl">prescripción daños · personas</span></div>
+  <div class="tile t5"><span class="big">70 M€</span><span class="lbl">SOA: daños a personas</span></div>
+  <div class="tile t5"><span class="big">15 M€</span><span class="lbl">SOA: daños en bienes</span></div>
+  <div class="tile t5"><span class="big">10 días</span><span class="lbl">rechazar la solicitud del SOA</span></div>
+  <div class="tile t5"><span class="big">3.005 €</span><span class="lbl">multa por circular sin seguro</span></div>
+  <div class="tile t5"><span class="big">400 €</span><span class="lbl">factura simplificada general</span></div>
+  <div class="tile t5"><span class="big">3.000 €</span><span class="lbl">simplificada: viajeros y peajes</span></div>
+  <div class="tile t5"><span class="big">día 16</span><span class="lbl">del mes siguiente: expedir a empresarios</span></div>
+  <div class="tile t5"><span class="big">4 años</span><span class="lbl">conservar las facturas</span></div>
+  <div class="tile t5"><span class="big">11</span><span class="lbl">Incoterms 2020 (EXW … DDP)</span></div>
+  <div class="tile t5"><span class="big">≤ 50 km</span><span class="lbl">también ahí hace falta autorización de OT</span></div>
+  <div class="tile t5"><span class="big">365 días</span><span class="lbl">pérdida de honorabilidad por infracciones</span></div>
+ </div>
+ <p class="mini" style="text-align:center;margin:2px 0 0">Colores: <span class="n n1">pago y financiación</span> <span class="n n2">contabilidad</span> <span class="n n3">costes</span> <span class="n n4">empresa, marketing y TIC</span> <span class="n n5">seguro, facturas y operadores</span></p>
+</div>
+
+<!-- ============ TRAMPAS ============ -->
+<div class="page">
+ <div class="sec" style="background:var(--red)"><span class="badge" style="color:var(--red)">⚠</span><div><h2>Las trampas que más se fallan</h2><p>Sacadas de las preguntas del banco donde la respuesta «lógica» no es la correcta</p></div></div>
+ <div class="g2">
+  <div>
+   <div class="trap">Si la letra no dice dónde se emitió, se entiende librada donde <b>firme el librado</b>, no el librador.</div>
+   <div class="trap">Dos cifras <b>en números</b> distintas → la <b>menor</b>. Número contra <b>letra</b> → la escrita <b>en letra</b>.</div>
+   <div class="trap">Antes del vencimiento el portador <b>no</b> está obligado a cobrar «<b>en ningún caso</b>».</div>
+   <div class="trap">«Sin gastos» significa que <b>no hace falta protesto</b>, no que la letra sea gratis.</div>
+   <div class="trap">Cheque sin avalado indicado → avala al <b>librador</b>. El banco librado <b>no</b> puede avalar.</div>
+   <div class="trap">Cheque falso sin culpa del librador → paga el <b>banco</b>.</div>
+   <div class="trap">El fiador puede obligarse a <b>menos</b>, nunca a <b>más</b>; si lo hace, se reduce. Fiador <b>solidario</b> = sin excusión.</div>
+   <div class="trap">Un bien hipotecado <b>se puede</b> volver a hipotecar aunque se pactara lo contrario.</div>
+   <div class="trap">Factoring: <b>no</b> necesita el consentimiento del deudor.</div>
+   <div class="trap">Los <b>tributos</b> y las cuentas de gastos e ingresos <b>no</b> están en el Balance.</div>
+   <div class="trap">La <b>pérdida</b> va al Neto <b>restando</b>, no al Activo.</div>
+   <div class="trap">Rápeles y pronto pago de <b>compras</b> <b>no son gasto</b>: lo reducen.</div>
+   <div class="trap">Un incendio (gasto excepcional) va al resultado de <b>explotación</b>, no al financiero.</div>
+  </div>
+  <div>
+   <div class="trap">Liquidez «buena» es <b>≈ 2</b>, no 1. El <b>1</b> es el de <b>tesorería</b>.</div>
+   <div class="trap">El presupuesto de <b>ventas</b> es el primero; la <b>publicidad</b> va en el de administración y gastos de venta.</div>
+   <div class="trap">Comprar repuestos es un <b>gasto</b>; usarlos, un <b>coste</b>.</div>
+   <div class="trap">Seguro <b>obligatorio</b> del camión: coste <b>fijo</b>. Seguro de mercancías <b>por viaje</b>: <b>variable</b>.</div>
+   <div class="trap">Un camión pagado al contado <b>no</b> está amortizado: se amortiza desde que <b>funciona</b>.</div>
+   <div class="trap">La amortización <b>no</b> es una salida de dinero.</div>
+   <div class="trap">El observatorio de costes es <b>solo informativo</b>: no fija precios.</div>
+   <div class="trap">El presupuesto es un plan de <b>uso único</b>, no permanente.</div>
+   <div class="trap">Organigrama horizontal: el jefe a la <b>izquierda</b>, no arriba.</div>
+   <div class="trap">El objetivo del CRM <b>no</b> es tener más empleados atendiendo clientes.</div>
+   <div class="trap">Sin permiso → repite contra el <b>tomador</b>; drogas → contra el <b>conductor</b>.</div>
+   <div class="trap">Vehículo <b>robado</b>: el SOA no paga <b>nada</b>; vehículo <b>desconocido</b>: paga el <b>Consorcio</b> (personas).</div>
+   <div class="trap">La autorización de OT hace falta <b>también</b> en ámbito local (≤ 50 km).</div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:8px;background:var(--bg)">
+  <h3 style="color:var(--ink)">🧠 Las 5 reglas que resuelven medio examen</h3>
+  <ol style="margin:2px 0 0;padding-left:18px">
+   <li>Letra: <b>librador</b> emite, <b>librado</b> paga, <b>tomador</b> cobra. Cheque: el librado es <b>siempre un banco</b>.</li>
+   <li><b>Activo = Pasivo + Neto</b>; corto plazo = <b>12 meses</b>; la PyG solo tiene <b>ingresos y gastos</b>.</li>
+   <li>Ratios: liquidez <b>2</b>, tesorería <b>1</b>, endeudamiento <b>0,5</b>; fondo de maniobra <b>positivo</b>.</li>
+   <li>Fijos: lo que pagas <b>aunque no ruede</b> el camión. Valor amortizable = <b>adquisición − residual</b>.</li>
+   <li>Seguro: <b>7 · 5 · 40 días · 3 meses</b>; SOA <b>70 M€ / 15 M€</b>; prescripción <b>2 / 5 años</b>.</li>
+  </ol>
+ </div>
+</div>
+
+</body>
+</html>
