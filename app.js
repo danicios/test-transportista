@@ -932,12 +932,18 @@ function tarjetaCasos(i) {
       <div class="acciones">${conectado
         ? `<div class="modos" role="group" aria-label="Qué casos">${[["nuevas", "Sin hacer", nuevos], ["todas", "Mezclados", qs.length], ["fallos", "Fallados", fallos]]
           .map(([m, txt, n]) => `<button class="modo" data-casos="${i}" data-modo="${m}" ${n ? "" : "disabled"} title="${txt}: ${miles(n)} casos"><b>${txt}</b><span>${miles(n)}</span></button>`).join("")}</div>`
-        : `<button class="btn mini" data-casos="${i}" data-modo="todas">${I.play}Practicar</button>`}</div>${PRACT_VIDEOS[i] ? `
-      <details class="cp-video"><summary>${I.play}${PRACT_VIDEOS[i].titulo}</summary>
-        <video class="ep-vid" controls preload="none" playsinline poster="${PRACT_VIDEOS[i].video.replace(".mp4", ".jpg")}" src="${PRACT_VIDEOS[i].video}"></video></details>` : ""}</div>`;
+        : `<button class="btn mini" data-casos="${i}" data-modo="todas">${I.play}Practicar</button>`}</div>${(PRACT_VIDEOS[i] || []).map(v => `
+      <details class="cp-video"><summary>${I.play}${v.titulo}</summary>
+        <video class="ep-vid" controls preload="none" playsinline poster="${v.video.replace(".mp4", ".jpg")}" src="${v.video}"></video></details>`).join("")}</div>`;
 }
-// Vídeo de cálculos por tema dentro de su tarjeta del Práctico (índice de tema 0-7)
-const PRACT_VIDEOS = { 3: { titulo: "Vídeo: los 27 tipos de cálculo de los 86 casos (con un caso real de cada uno)", video: "videos/practico-tema4.mp4" } };
+// Vídeos por tema del Práctico (índice del tema → lista de vídeos)
+const PRACT_VIDEOS = { 3: [
+  { titulo: "Vídeo 1/2: IVA, circulación, gasóleo y módulos (ejemplos 1–13, con el enunciado leído)", video: "videos/practico-tema4-parte1.mp4" },
+  { titulo: "Vídeo 2/2: estimación directa, amortizaciones y Sociedades (ejemplos 14–27)", video: "videos/practico-tema4-parte2.mp4" }],
+  4: [
+  { titulo: "Vídeo 1/3: letras de cambio, balance y pérdidas y ganancias (ejemplos 1–12, con el enunciado leído)", video: "videos/practico-tema5-parte1.mp4" },
+  { titulo: "Vídeo 2/3: pérdidas y ganancias y ratios (ejemplos 13–26)", video: "videos/practico-tema5-parte2.mp4" },
+  { titulo: "Vídeo 3/3: rentabilidad, costes y facturación (ejemplos 27–40)", video: "videos/practico-tema5-parte3.mp4" }] };
 
 function abandonarSimulacro() {
   if (!(enCurso() && pract.modo === "simulacro")) return true;
