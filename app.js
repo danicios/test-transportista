@@ -1103,12 +1103,56 @@ function ayudaCaso(c) {
   const item = (q, como) => `<li><span class="ay-q"><b>Te preguntan:</b> ${esc(q)}</span>${como ? `<div class="ay-como">${esc(como)}</div>` : ""}</li>`;
   const propia = window.AYUDA_CASOS?.[c[5]];  // ayuda escrita para este caso concreto (de momento, Tema 4)
   if (propia) return `<ol class="ay-qs">${propia.map(([q, como]) => item(q, como)).join("")}</ol>`;
-  // Resto de temas: las preguntas del enunciado y las fórmulas de la ficha que mejor encaja
+  // Resto de temas: debajo de cada pregunta, solo la fórmula que le toca (con los números de este caso si es un balance);
+  // más abajo, qué cuentas entran en cada grupo y la chuleta completa, plegada.
   const txt = c[1], qs = preguntasCaso(txt), textoQs = qs.join(" ");
-  const ficha = window.AYUDA_FICHAS.filter(f => f.temas.includes(c[0]) && f.re.test(txt))
-    .map((f, n) => ({ f, n, peso: f.general ? 2 : f.re.test(textoQs) ? 0 : 1 })).sort((a, b) => a.peso - b.peso || a.n - b.n)[0]?.f;
-  return `<ol class="ay-qs">${qs.map(q => item(q.replace(/^[a-h]\)\s*/i, ""), "")).join("")}</ol>
-    ${ficha ? `<div class="ay-como">${esc(ficha.f.join("\n"))}</div>` : ""}`;
+  const fichas = window.AYUDA_FICHAS.filter(f => f.temas.includes(c[0]) && f.re.test(txt));
+  const ficha = fichas.map((f, n) => ({ f, n, peso: f.general ? 2 : f.re.test(textoQs) ? 0 : 1 })).sort((a, b) => a.peso - b.peso || a.n - b.n)[0]?.f;
+  const grupos = window.AYUDA_GRUPOS?.(txt);
+  const formulas = qs.map(q => formulasPregunta(q, fichas, grupos));
+  const sumas = grupos ? grupos.filter(g => g.items.length).map(g =>
+    `<li><b>${esc(g.n)}</b> = ${esc(g.items.map((it, k) => (k ? (it.v < 0 ? " − " : " + ") : it.v < 0 ? "− " : "") + `${it.n} ${it.t}`).join(""))}</li>`).join("") : "";
+  const chuleta = ficha ? `<details class="ay-ficha"${formulas.some(Boolean) || sumas ? "" : " open"}><summary>Chuleta completa: ${esc(ficha.t)}${I.chev}</summary>
+      <ul class="ay-f">${ficha.f.map(l => `<li>${esc(l)}</li>`).join("")}</ul></details>` : "";
+  return `<ol class="ay-qs">${qs.map((q, k) => item(q.replace(/^[a-h]\)\s*/i, ""), formulas[k])).join("")}</ol>
+    ${sumas ? `<div class="ay-sec"><h3>Lo que se puede sumar en este caso</h3><ul class="ay-f">${sumas}</ul></div>` : ""}
+    ${chuleta}`;
+}
+
+// Fórmulas de la chuleta cuyo nombre aparece en la pregunta («liquidez inmediata», «fondo de maniobra»…), y si el caso
+// trae un balance, la misma fórmula con sus números (sin hacer la cuenta).
+function formulasPregunta(q, fichas, grupos) {
+  const qn = sinTildes(q), out = [];
+  for (const f of fichas) for (const l of f.f) {
+    const m = l.match(/^([^=:]{3,60}?)\s*(=|:)\s*(.+)$/);
+    if (!m || /^ejemplo/i.test(m[1])) continue;
+    const nombre = sinTildes(m[1]).replace(/\([^)]*\)|[«»]/g, " ").replace(/\s+/g, " ").trim();
+    if (nombre.length < 4 || !qn.includes(nombre) || out.some(o => o.nombre === nombre)) continue;
+    const datos = grupos ? conDatos(m[2] === "=" ? m[3] : nombre, grupos) : "";
+    const rotulo = grupos?.despues ? "Saldos del balance de partida (luego aplica los hechos que te dan)" : "Con los datos del caso";
+    out.push({ nombre, txt: datos ? `${l}\n${rotulo}: ${m[1]} = ${datos}` : l });
+  }
+  // si casan «activo corriente» y «ratio de activo corriente», se queda solo la más concreta
+  return out.filter(o => !out.some(p => p !== o && p.nombre.includes(o.nombre))).map(o => o.txt).join("\n\n");
+}
+function conDatos(rhs, grupos) {
+  const G = n => grupos.find(g => g.n === n).items, AC = G("Activo corriente"), PN = G("Patrimonio neto");
+  const cuenta = re => PN.filter(i => re.test(i.n)).map(i => ({ ...i, v: Math.abs(i.v) }));
+  const expr = items => !items.length ? null : (s => items.length > 1 ? `(${s})` : s)(
+    items.map((it, k) => (k ? (it.v < 0 ? " − " : " + ") : it.v < 0 ? "− " : "") + it.t).join(""));
+  const T = [["capital − capital no exigido + reservas ± resultado del ejercicio", PN], ["activo no corriente", G("Activo no corriente")], ["pasivo no corriente", G("Pasivo no corriente")],
+    ["activo corriente", AC], ["pasivo corriente", G("Pasivo corriente")], ["patrimonio neto", G("Patrimonio neto")],
+    ["activo total", [...G("Activo no corriente"), ...AC]],
+    ["tesoreria", AC.filter(i => /tesorer|caja|banco|efectivo/i.test(i.n))],
+    ["clientes", AC.filter(i => /cliente/i.test(i.n))], ["deudores", AC.filter(i => /deudor/i.test(i.n))],
+    ["fondos propios", PN], ["capital escriturado", cuenta(/capital (escriturado|social)/i)], ["capital no exigido", cuenta(/no exigido/i)], ["ingresos", grupos.ingresos]];
+  let r = sinTildes(rhs).replace(/\s*\((y|o|en|es|sin|redonde)[^)]*\)/g, ""), cambios = 0;
+  for (const [t, items] of T) {
+    if (!r.includes(t)) continue;
+    const e = expr(items); if (!e) return "";
+    r = r.split(t).join(e); cambios++;
+  }
+  return cambios && !/[a-z]{3,}/.test(r.replace(/€/g, "")) ? r : "";
 }
 
 const notaOpcion = (c, j) => `<span class="cp-nota">${esc(explCaso(c).o[j])}</span>`;

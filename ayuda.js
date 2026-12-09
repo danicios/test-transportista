@@ -196,6 +196,11 @@ window.AYUDA_FICHAS = [
       "PATRIMONIO NETO: capital − capital no exigido + reservas ± resultado del ejercicio",
       "PASIVO NO CORRIENTE: deudas y provisiones a largo plazo (más de un año)",
       "PASIVO CORRIENTE: deudas y provisiones a corto, proveedores, acreedores, personal, anticipos de clientes",
+      "Activo = activo no corriente + activo corriente",
+      "Pasivo = pasivo no corriente + pasivo corriente",
+      "Fondos propios = capital − capital no exigido + reservas ± resultado del ejercicio",
+      "Capital social = capital escriturado",
+      "Capital desembolsado = capital escriturado − capital no exigido",
       "Activo total = patrimonio neto + pasivo",
       "Fondos propios al final = fondos propios al principio + resultado del año"],
     ojo: "Los números entre paréntesis, como (48.600), restan." },
@@ -215,17 +220,23 @@ window.AYUDA_FICHAS = [
       "Valor contable = coste − amortización acumulada",
       "Resultado de la venta = precio de venta (sin IVA) − valor contable",
       "Ejemplo: 10.000 − 10 % de descuento + 1.000 de montaje = 10.000 € · al 12 % durante 2 años: 10.000 × (1 − 0,24) = 7.600 €"] },
-  { temas: [1, 4], re: /ratio|fondo de maniobra|liquidez|solvencia|endeudamiento|garant[íi]a/i, t: "Ratios del balance",
+  { temas: [1, 4], re: /ratio|fondo de (maniobra|rotaci)|liquidez|solvencia|endeudamiento|garant[íi]a|independencia|dependencia/i, t: "Ratios del balance",
     facil: "Un ratio es una división entre dos partes del balance. Primero suma los grupos (AC, ANC, PC, PNC, PN) y luego divide.",
     f: ["Fondo de maniobra = activo corriente − pasivo corriente",
+      "Fondo de rotación = activo corriente − pasivo corriente (es lo mismo que el fondo de maniobra)",
       "Liquidez inmediata = tesorería ÷ pasivo corriente",
       "Ratio de tesorería = (tesorería + clientes + deudores) ÷ pasivo corriente",
       "Solvencia técnica = activo corriente ÷ pasivo corriente",
-      "Garantía = activo total ÷ pasivo total (no corriente + corriente)",
+      "Garantía = activo total ÷ (pasivo no corriente + pasivo corriente)",
+      "Independencia financiera = patrimonio neto ÷ (patrimonio neto + pasivo no corriente + pasivo corriente)",
+      "Dependencia financiera = (pasivo no corriente + pasivo corriente) ÷ (patrimonio neto + pasivo no corriente + pasivo corriente)",
       "Endeudamiento a largo = pasivo no corriente ÷ patrimonio neto",
       "Endeudamiento a corto = pasivo corriente ÷ patrimonio neto",
-      "Endeudamiento total = (pasivo no corriente + corriente) ÷ patrimonio neto",
-      "Ratio de activo corriente = activo corriente ÷ activo total (y lo mismo con el no corriente)",
+      "Endeudamiento total = (pasivo no corriente + pasivo corriente) ÷ patrimonio neto",
+      "Ratio de activo corriente = activo corriente ÷ activo total",
+      "Ratio de activo no corriente = activo no corriente ÷ activo total",
+      "Rotación del activo corriente = ingresos ÷ activo corriente",
+      "Rotación del activo no corriente = ingresos ÷ activo no corriente",
       "«Variación» = ratio final − ratio inicial, redondeando a 2 decimales"] },
   { temas: [4], re: /Tesorer[íi]a/i, t: "Tesorería (el dinero en caja y bancos)",
     facil: "Te piden el dinero que habrá al final: solo cuenta lo que entra y sale de verdad.",
@@ -317,3 +328,37 @@ window.AYUDA_TIPOS = [
   [/c[óo]mo|qu[ée] (debe|deben|debi[óo]|puede|pueden|deber[íi]a|podr[íi]a|permite|ocurre|pasa|consecuencia|efecto|actuaci|alternativa|hizo|har[áa]|instrucciones|papel|responsabilidad|medidas|pod[íi]a|deb[íi]a)/i, "QUÉ PASA / CÓMO", "Te piden la consecuencia o la forma correcta de hacer algo según la norma."],
   [/qu[ée] (datos|requisitos|clase|tipo|r[ée]gimen|marca|sistema|modo|unidad|contrato|car[áa]cter|libro|censo|personas)|cu[áa]l(es)?/i, "CUÁL", "Te piden elegir o nombrar algo concreto: un tipo, un régimen, un dato o un requisito."],
 ];
+
+// Datos del caso: si el enunciado trae una lista de cuentas con importes (balance), las reparte por grupos
+// para poner los números del caso en la fórmula y enseñar debajo qué se suma en cada grupo.
+window.AYUDA_GRUPOS = (() => {
+  const GR = ["Activo no corriente", "Activo corriente", "Patrimonio neto", "Pasivo no corriente", "Pasivo corriente"];
+  const cabecera = l => /PASIVO NO CORRIENTE/.test(l) ? 3 : /PASIVO CORRIENTE/.test(l) ? 4 : /ACTIVO NO CORRIENTE/.test(l) ? 0
+    : /ACTIVO CORRIENTE/.test(l) ? 1 : /^A\)\s*PATRIMONIO NETO|^A-1\)|FONDOS PROPIOS/.test(l) ? 2 : -1;
+  const porNombre = n => {
+    if (/anticipos? de clientes|proveedor|acreedor|personal|remuneraciones|efectos .*pagar|hacienda.*acreedora|seguridad social.*acreedora/i.test(n)) return 4;
+    if (/(deuda|provisi|pr[ée]stamo)/i.test(n)) return /largo/i.test(n) ? 3 : 4;
+    if (/capital|reserva|resultado|p[ée]rdidas y ganancias|subvenci/i.test(n)) return 2;
+    if (/terreno|construcci|instalaci|veh[íi]culo|elementos de transporte|mobiliario|maquinaria|equipos|utillaje|fondo de comercio|aplicaci|propiedad industrial|amortizaci[óo]n acumulada|inmovilizado|largo/i.test(n)) return 0;
+    if (/cliente|deudor|existencia|corto|tesorer|caja|banco|efectivo|cr[ée]dito/i.test(n)) return 1;
+    return -1;
+  };
+  const num = t => { const neg = /^\(.*\)$/.test(t.trim()); const v = parseFloat(t.replace(/[()\s.]/g, "").replace(",", ".")); return neg ? -v : v; };
+  return txt => {
+    if (!/balance|activo|pasivo|patrimonio neto/i.test(txt)) return null;
+    const g = GR.map(n => ({ n, items: [] })); let actual = -1, total = 0;
+    for (const l of txt.split("\n")) {
+      const h = cabecera(l); if (h >= 0 && !/\d{2}/.test(l)) { actual = h; continue; }
+      const m = l.match(/^\s*(?:[IVX]+\.\s*)?(.+?)\s*[	:]\s*(\(?-?[\d.]+(?:,\d+)?\)?)\s*€?\s*$/);
+      if (!m) { if (/^\s*(Responda|a\))/i.test(l)) actual = -1; continue; }
+      const k = actual >= 0 && !/^(PATRIMONIO|ACTIVO|PASIVO)/.test(m[1]) ? actual : porNombre(m[1]);
+      if (k < 0) continue;
+      g[k].items.push({ n: m[1].trim(), v: num(m[2]), t: m[2].replace(/[()]/g, "").trim() }); total++;
+    }
+    if (total < 4) return null;
+    const ing = txt.match(/ingresos[^.\n]*?(?:ascendido a|de|:)\s*([\d.]+(?:,\d+)?)\s*(?:euros|€)/i);
+    g.ingresos = ing ? [{ n: "Ingresos", v: 1, t: ing[1] }] : [];
+    g.despues = /ejercicio siguiente|segundo ejercicio|tras (la )?contabilizaci|despu[ée]s de (estos|los) hechos/i.test(txt);
+    return g;
+  };
+})();
